@@ -1,0 +1,595 @@
+[
+  {
+    "run": "Baseline",
+    "directory": "deepseek-baseline-001",
+    "native_source": "data/DSH数据_GNC运行/deepseek-baseline-001/native/--D-Codes-gnc-bench--/session-98308a48-ce89-4c97-b0aa-3886745418d6/session.v4.jsonl",
+    "native_rows": 472,
+    "event_rows": 387,
+    "native_types": {
+      "session": 1,
+      "permission/preset": 1,
+      "sandbox/mode": 1,
+      "approval/policy": 1,
+      "agent/inbox/spliced": 2,
+      "turn/start": 1,
+      "step/start": 71,
+      "system/message": 1,
+      "user/message": 3,
+      "request/header": 1,
+      "request/context": 1,
+      "session/title": 2,
+      "session/title-llm-request": 1,
+      "session-log-deepseek/delivery-accepted": 72,
+      "assistant/message": 71,
+      "tool/call": 84,
+      "tool/result": 84,
+      "step/end": 71,
+      "todo/write": 2,
+      "turn/end": 1
+    },
+    "event_types": {
+      "session": 1,
+      "status": 144,
+      "thinking": 71,
+      "text": 2,
+      "tool_call": 84,
+      "tool_result": 84,
+      "final": 1
+    },
+    "tool_counts": {
+      "skill": 1,
+      "read": 18,
+      "pwsh": 40,
+      "grep": 7,
+      "todo_write": 2,
+      "write": 11,
+      "edit": 5
+    },
+    "category_counts": {
+      "技能与计划": 3,
+      "读取与搜索": 25,
+      "Shell 命令": 40,
+      "直接写入与编辑": 16
+    },
+    "tool_calls": 84,
+    "steps": 71,
+    "user_records": 3,
+    "turns": 1,
+    "session_wall_s": 480.792,
+    "run_wall_s": 484.402188,
+    "response_wait_s": 358.2510000000001,
+    "tool_span_union_s": 120.97599999999987,
+    "tool_duration_median_s": 0.20500000000000002,
+    "tool_is_error": 0,
+    "explicit_nonzero_exit": 2,
+    "nonzero_exit_but_not_error": 2,
+    "usage": {
+      "inputTokens": 112280,
+      "cacheReadTokens": 6730240,
+      "outputTokens": 72007,
+      "totalTokens": 6914527
+    },
+    "first_context": 6495,
+    "last_context": 173479,
+    "max_context": 173479,
+    "reasoning_blocks": 71,
+    "empty_reasoning_blocks": 21,
+    "formal_trials": 2,
+    "failed_formal_trials": 1,
+    "final_status": "PASS",
+    "gate_count": 11,
+    "final_metrics": {
+      "initial_sun_error_deg": 29.032025337883727,
+      "final_sun_error_deg": 0.004747907943492957,
+      "hold_max_sun_error_deg": 0.004747907943492957,
+      "hold_max_rate_norm_deg_s": 0.016281488092323063,
+      "max_wheel_torque_nm": 0.14,
+      "max_wheel_momentum_nms": 6.493319,
+      "max_quaternion_norm_error": 7.85419480564542e-08,
+      "samples": 6001,
+      "hold_samples": 601
+    },
+    "curve_points": 601,
+    "archive_recovered": false,
+    "dsh_exit_code": 0,
+    "verified_call_id_order_match": true,
+    "simplified_argument_mismatches": [
+      "call_00_Q4nGkpibsFR35PGZ61rk4312"
+    ]
+  },
+  {
+    "run": "L1",
+    "directory": "deepseek-l1-001",
+    "native_source": "data/DSH数据_GNC运行/deepseek-l1-001/native/--D-Codes-gnc-bench--/session-5ee7f68b-3bc1-41c7-828a-40d8d1519a8c/session.v4.jsonl",
+    "native_rows": 665,
+    "event_rows": 548,
+    "native_types": {
+      "session": 1,
+      "permission/preset": 1,
+      "sandbox/mode": 1,
+      "approval/policy": 1,
+      "agent/inbox/spliced": 4,
+      "turn/start": 1,
+      "step/start": 101,
+      "system/message": 1,
+      "user/message": 4,
+      "request/header": 1,
+      "request/context": 1,
+      "session/title": 2,
+      "session/title-llm-request": 1,
+      "session-log-deepseek/delivery-accepted": 102,
+      "assistant/message": 101,
+      "tool/call": 120,
+      "tool/result": 120,
+      "step/end": 101,
+      "turn/end": 1
+    },
+    "event_types": {
+      "session": 1,
+      "status": 204,
+      "thinking": 101,
+      "tool_call": 120,
+      "tool_result": 120,
+      "text": 1,
+      "final": 1
+    },
+    "tool_counts": {
+      "skill": 2,
+      "pwsh": 49,
+      "glob": 1,
+      "read": 39,
+      "job_output": 8,
+      "write": 11,
+      "edit": 5,
+      "grep": 5
+    },
+    "category_counts": {
+      "技能与计划": 2,
+      "Shell 命令": 49,
+      "读取与搜索": 45,
+      "后台结果轮询": 8,
+      "直接写入与编辑": 16
+    },
+    "tool_calls": 120,
+    "steps": 101,
+    "user_records": 4,
+    "turns": 1,
+    "session_wall_s": 425.749,
+    "run_wall_s": 431.050804,
+    "response_wait_s": 382.12699999999984,
+    "tool_span_union_s": 41.76099999999988,
+    "tool_duration_median_s": 0.038,
+    "tool_is_error": 2,
+    "explicit_nonzero_exit": 7,
+    "nonzero_exit_but_not_error": 7,
+    "usage": {
+      "inputTokens": 215767,
+      "cacheReadTokens": 17576064,
+      "outputTokens": 66788,
+      "totalTokens": 17858619
+    },
+    "first_context": 6797,
+    "last_context": 278530,
+    "max_context": 278530,
+    "reasoning_blocks": 101,
+    "empty_reasoning_blocks": 15,
+    "formal_trials": 2,
+    "failed_formal_trials": 1,
+    "final_status": "PASS",
+    "gate_count": 11,
+    "final_metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 0.06205566094420575,
+      "max_wheel_torque_nm": 0.004459449686800068,
+      "max_wheel_momentum_nms": 0.021439,
+      "max_magnetic_moment_am2": 0.0,
+      "samples": 4801,
+      "mode_transitions": [
+        [
+          0.0,
+          2
+        ]
+      ],
+      "hold_max_sun_error_deg": 0.00442700283296007,
+      "hold_max_rate_norm_deg_s": 0.0019264792498292816,
+      "capture_max_rate_norm_deg_s": 0.6260902980961905
+    },
+    "curve_points": 801,
+    "archive_recovered": true,
+    "dsh_exit_code": null,
+    "verified_call_id_order_match": true,
+    "simplified_argument_mismatches": []
+  },
+  {
+    "run": "L2",
+    "directory": "deepseek-l2-001",
+    "native_source": "data/DSH数据_GNC运行/deepseek-l2-001/native/--D-Codes-gnc-bench--/session-a9d03e62-2301-4fb7-bfbb-be3a26bfd818/session.v4.jsonl",
+    "native_rows": 324,
+    "event_rows": 268,
+    "native_types": {
+      "session": 1,
+      "permission/preset": 1,
+      "sandbox/mode": 1,
+      "approval/policy": 1,
+      "agent/inbox/spliced": 2,
+      "turn/start": 1,
+      "step/start": 44,
+      "system/message": 1,
+      "user/message": 3,
+      "request/header": 1,
+      "request/context": 1,
+      "session/title": 2,
+      "session/title-llm-request": 1,
+      "session-log-deepseek/delivery-accepted": 45,
+      "assistant/message": 44,
+      "tool/call": 65,
+      "tool/result": 65,
+      "step/end": 44,
+      "turn/end": 1
+    },
+    "event_types": {
+      "session": 1,
+      "status": 90,
+      "thinking": 44,
+      "text": 2,
+      "tool_call": 65,
+      "tool_result": 65,
+      "final": 1
+    },
+    "tool_counts": {
+      "skill": 2,
+      "pwsh": 16,
+      "glob": 2,
+      "read": 38,
+      "grep": 2,
+      "edit": 3,
+      "write": 2
+    },
+    "category_counts": {
+      "技能与计划": 2,
+      "Shell 命令": 16,
+      "读取与搜索": 42,
+      "直接写入与编辑": 5
+    },
+    "tool_calls": 65,
+    "steps": 44,
+    "user_records": 3,
+    "turns": 1,
+    "session_wall_s": 373.504,
+    "run_wall_s": 379.114698,
+    "response_wait_s": 203.52399999999997,
+    "tool_span_union_s": 169.027,
+    "tool_duration_median_s": 0.032,
+    "tool_is_error": 0,
+    "explicit_nonzero_exit": 1,
+    "nonzero_exit_but_not_error": 1,
+    "usage": {
+      "inputTokens": 153965,
+      "cacheReadTokens": 4417792,
+      "outputTokens": 38410,
+      "totalTokens": 4610167
+    },
+    "first_context": 6801,
+    "last_context": 194311,
+    "max_context": 194311,
+    "reasoning_blocks": 44,
+    "empty_reasoning_blocks": 3,
+    "formal_trials": 2,
+    "failed_formal_trials": 1,
+    "final_status": "PASS",
+    "gate_count": 14,
+    "final_metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.0149754021163058,
+      "max_wheel_momentum_nms": 0.04482,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1575.25,
+          2
+        ]
+      ],
+      "detumble_exit_s": 1575.25,
+      "hold_max_sun_error_deg": 0.005781481988929707,
+      "hold_max_rate_norm_deg_s": 0.0018425338313762748,
+      "capture_max_rate_norm_deg_s": 1.428187406491672
+    },
+    "curve_points": 801,
+    "archive_recovered": true,
+    "dsh_exit_code": null,
+    "verified_call_id_order_match": true,
+    "simplified_argument_mismatches": []
+  },
+  {
+    "run": "L3",
+    "directory": "deepseek-l3-001",
+    "native_source": "data/DSH数据_GNC运行/deepseek-l3-001/native/--D-Codes-gnc-bench--/session-959ef5cc-882a-43a1-a39f-256001d332b5/session.v4.jsonl",
+    "native_rows": 742,
+    "event_rows": 622,
+    "native_types": {
+      "session": 1,
+      "permission/preset": 1,
+      "sandbox/mode": 1,
+      "approval/policy": 1,
+      "agent/inbox/spliced": 2,
+      "turn/start": 1,
+      "step/start": 108,
+      "system/message": 1,
+      "user/message": 3,
+      "request/header": 1,
+      "request/context": 1,
+      "session/title": 2,
+      "session/title-llm-request": 1,
+      "session-log-deepseek/delivery-accepted": 109,
+      "assistant/message": 108,
+      "tool/call": 146,
+      "tool/result": 146,
+      "step/end": 108,
+      "turn/end": 1
+    },
+    "event_types": {
+      "session": 1,
+      "status": 218,
+      "thinking": 108,
+      "text": 2,
+      "tool_call": 146,
+      "tool_result": 146,
+      "final": 1
+    },
+    "tool_counts": {
+      "skill": 1,
+      "pwsh": 35,
+      "glob": 2,
+      "read": 68,
+      "grep": 9,
+      "write": 8,
+      "edit": 23
+    },
+    "category_counts": {
+      "技能与计划": 1,
+      "Shell 命令": 35,
+      "读取与搜索": 79,
+      "直接写入与编辑": 31
+    },
+    "tool_calls": 146,
+    "steps": 108,
+    "user_records": 3,
+    "turns": 1,
+    "session_wall_s": 894.834,
+    "run_wall_s": 899.960118,
+    "response_wait_s": 529.1139999999999,
+    "tool_span_union_s": 362.45000000000016,
+    "tool_duration_median_s": 0.033,
+    "tool_is_error": 2,
+    "explicit_nonzero_exit": 2,
+    "nonzero_exit_but_not_error": 2,
+    "usage": {
+      "inputTokens": 238903,
+      "cacheReadTokens": 20717056,
+      "outputTokens": 107133,
+      "totalTokens": 21063092
+    },
+    "first_context": 7098,
+    "last_context": 342200,
+    "max_context": 342200,
+    "reasoning_blocks": 108,
+    "empty_reasoning_blocks": 16,
+    "formal_trials": 4,
+    "failed_formal_trials": 3,
+    "final_status": "PASS",
+    "gate_count": 24,
+    "final_metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.025,
+      "max_wheel_momentum_nms": 0.089888,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1568.0,
+          2
+        ],
+        [
+          1570.5,
+          3
+        ],
+        [
+          2196.25,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ],
+        [
+          6149.75,
+          7
+        ]
+      ],
+      "detumble_exit_s": 1568.0,
+      "hold_max_sun_error_deg": 0.004124341100718928,
+      "hold_max_rate_norm_deg_s": 0.0035078848259009346,
+      "capture_max_rate_norm_deg_s": 1.4497831536315913,
+      "spinup_exit_rpm": [
+        199.60937499999997,
+        -199.60937499999997,
+        199.60937499999997,
+        -199.60937499999997
+      ],
+      "sun_hold_y_error_deg": 0.03295363149844979,
+      "slew_error_at_60s_deg": 0.011960589581318567,
+      "slew_min_payload_sun_angle_deg": 90.00021561655163,
+      "inertial_3rms_arcmin": 0.5059548237842437,
+      "inertial_hold_max_axis_rate_deg_s": 0.003661106345807559,
+      "inertial_target_q_bn": [
+        0.3246216375176092,
+        -0.5596027977448196,
+        0.6548515978761503,
+        0.39068527051731705
+      ]
+    },
+    "curve_points": 801,
+    "archive_recovered": true,
+    "dsh_exit_code": null,
+    "verified_call_id_order_match": true,
+    "simplified_argument_mismatches": [
+      "call_00_8wsr6CCDoQhaVohydsS39032",
+      "call_00_mFK8gdZ3E4z4OBZTIQvE1585",
+      "call_00_aDUgk29ZgwbfdtSi6VRz6217",
+      "call_00_AJrRW1CUMQEfu7Z8V7TV7657"
+    ]
+  },
+  {
+    "run": "L4",
+    "directory": "deepseek-l4-001",
+    "native_source": "data/DSH数据_GNC运行/deepseek-l4-001/native/--D-Codes-gnc-bench--/session-4e940344-2482-43c5-9834-52ee7df9100c/session.v4.jsonl",
+    "native_rows": 1059,
+    "event_rows": 876,
+    "native_types": {
+      "session": 1,
+      "permission/preset": 1,
+      "sandbox/mode": 1,
+      "approval/policy": 1,
+      "agent/inbox/spliced": 2,
+      "turn/start": 1,
+      "step/start": 174,
+      "system/message": 1,
+      "user/message": 3,
+      "request/header": 1,
+      "request/context": 1,
+      "session/title": 1,
+      "session-log-deepseek/delivery-accepted": 174,
+      "assistant/message": 174,
+      "tool/call": 173,
+      "tool/result": 173,
+      "step/end": 174,
+      "todo/write": 2,
+      "turn/end": 1
+    },
+    "event_types": {
+      "session": 1,
+      "status": 350,
+      "thinking": 174,
+      "text": 4,
+      "tool_call": 173,
+      "tool_result": 173,
+      "final": 1
+    },
+    "tool_counts": {
+      "skill": 1,
+      "pwsh": 90,
+      "read": 60,
+      "todo_write": 2,
+      "write": 8,
+      "edit": 12
+    },
+    "category_counts": {
+      "技能与计划": 3,
+      "Shell 命令": 90,
+      "读取与搜索": 60,
+      "直接写入与编辑": 20
+    },
+    "tool_calls": 173,
+    "steps": 174,
+    "user_records": 3,
+    "turns": 1,
+    "session_wall_s": 1273.785,
+    "run_wall_s": 1278.81484,
+    "response_wait_s": 790.5119999999998,
+    "tool_span_union_s": 479.9290000000002,
+    "tool_duration_median_s": 0.482,
+    "tool_is_error": 1,
+    "explicit_nonzero_exit": 8,
+    "nonzero_exit_but_not_error": 8,
+    "usage": {
+      "inputTokens": 231634,
+      "cacheReadTokens": 36849792,
+      "outputTokens": 150505,
+      "totalTokens": 37231931
+    },
+    "first_context": 7187,
+    "last_context": 371554,
+    "max_context": 371554,
+    "reasoning_blocks": 174,
+    "empty_reasoning_blocks": 70,
+    "formal_trials": 1,
+    "failed_formal_trials": 0,
+    "final_status": "PASS",
+    "gate_count": 24,
+    "final_metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.023847423191493897,
+      "max_wheel_momentum_nms": 0.066809,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          2773.5,
+          2
+        ],
+        [
+          2775.75,
+          3
+        ],
+        [
+          2870.25,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ],
+        [
+          6039.5,
+          6
+        ]
+      ],
+      "detumble_exit_s": 2773.5,
+      "hold_max_sun_error_deg": 0.17366917135231721,
+      "hold_max_rate_norm_deg_s": 0.006145563275596071,
+      "capture_max_rate_norm_deg_s": 0.9420872508969296,
+      "spinup_exit_rpm": [
+        201.13866860084232,
+        -201.13866860084232,
+        201.13866860084232,
+        -201.13866860084232
+      ],
+      "sun_hold_y_error_deg": 0.14055609323849078,
+      "slew_error_at_60s_deg": 0.002886170161950431,
+      "slew_min_payload_sun_angle_deg": 90.15972233742495,
+      "inertial_3rms_arcmin": 0.543387353945678,
+      "inertial_hold_max_axis_rate_deg_s": 0.004855023767187471,
+      "inertial_target_q_bn": [
+        -0.9035473087913704,
+        -0.2671478464841858,
+        0.3031216987095892,
+        -0.14265870030599856
+      ]
+    },
+    "curve_points": 801,
+    "archive_recovered": true,
+    "dsh_exit_code": null,
+    "verified_call_id_order_match": true,
+    "simplified_argument_mismatches": [
+      "call_00_D43lhA7WSQzfOA6RjmIB6068",
+      "call_00_AdTE3XXeVPVhgK24jfXx0970",
+      "call_00_lfp390cuWCJejYVHnZw82673"
+    ]
+  }
+]

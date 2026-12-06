@@ -1,0 +1,7 @@
+{
+  "trial": "runs\\deepseek-baseline-001\\trials\\t02-kp10-kd30",
+  "manifest_status": "PASS",
+  "hashed_files": 56,
+  "mismatches": [],
+  "intact": true
+}

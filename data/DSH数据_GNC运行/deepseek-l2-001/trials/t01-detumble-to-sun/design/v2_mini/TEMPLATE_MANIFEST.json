@@ -1,0 +1,1339 @@
+{
+  "schema_version": "gnc_adcs_runtime_template/1.0",
+  "template_id": "v2_mini",
+  "template_version": "2.4.1",
+  "description": "Three-mode learning template that exposes the GNC Corelib v7 runtime binding contract.",
+  "corelib": {
+    "release_id": "gnc-corelib-v7.0.2",
+    "release_path": "GNC_Corelib/RELEASE.json",
+    "catalog_path": "GNC_Corelib/algorithm_catalog.json",
+    "catalog_sha256": "9a8c5701278b26aee08b434446ef08985223cd2a62893228bcfd1b2e4cd7b13d"
+  },
+  "configuration": {
+    "work_mode_table_schema": "ac_work_mode_table/2.0",
+    "algorithm_call_table_schema": "ac_algorithm_call_table/2.0",
+    "algorithm_parameters_schema": "ac_algorithm_parameters/1.1"
+  },
+  "source_roots": {
+    "config": "config",
+    "include": "include",
+    "src": "src",
+    "task_algorithms": "TaskAlgorithms",
+    "generator": "tools/generate_mode_tables.py",
+    "materializer": "tools/materialize_corelib.py",
+    "builder": "tools/build_42_template.py"
+  },
+  "focused_test_support_sources": [
+    "src/AcFswMath.c",
+    "src/AcGuidanceTaskTemplate.c"
+  ],
+  "runtime_semantics": {
+    "stimulus": {
+      "schema_version": "gnc_runtime_stimulus_env/2.0",
+      "ordered_commands": true,
+      "source_mode_occurrence": true,
+      "command_rule_identity": true,
+      "command_rule_identity_required": true,
+      "command_delivery": "rule_directed_transition",
+      "predicate_cleanup": "declared_dwell_plus_one_control_cycle_maximum",
+      "ordered_faults": true,
+      "fault_release": true
+    },
+    "mode_request": {
+      "interface": "requested_work_mode_id",
+      "behavior": "direct_override",
+      "priority": "higher_than_transition_table",
+      "transition_gated_requires": "mode_action"
+    },
+    "condition_prerequisites": {
+      "wheel_spinup_complete": {
+        "source_mode_nonempty_field": "wheel_speed_reference_rpm"
+      }
+    }
+  },
+  "materialization_ownership": {
+    "release_only_roots": [
+      "reference",
+      "tests"
+    ],
+    "release_only_files": [
+      "contracts/signal_semantics.json"
+    ],
+    "task_source_roots": [
+      "00_inputs/FSW/ADCS/task"
+    ],
+    "template_managed_roots": [
+      "00_inputs/FSW/ADCS/src",
+      "00_inputs/FSW/ADCS/include",
+      "00_inputs/FSW/ADCS/tools",
+      "00_inputs/FSW/ADCS/docs"
+    ],
+    "generated_roots": [
+      "00_inputs/FSW/ADCS/config",
+      "00_inputs/FSW/ADCS/TaskAlgorithms",
+      "AIGNC_Workflow/07_fsw_implementation/task_extension_manifest.json",
+      "AIGNC_Workflow/07_fsw_implementation/algorithm_integration_registry.json"
+    ]
+  },
+  "default_signals": [
+    {
+      "id": 0,
+      "name": "body_rate_max_deg_s",
+      "unit": "deg/s",
+      "producer": "builtin"
+    },
+    {
+      "id": 1,
+      "name": "wheel_speed_error_max_rpm",
+      "unit": "rpm",
+      "producer": "builtin"
+    },
+    {
+      "id": 2,
+      "name": "attitude_valid",
+      "unit": "1",
+      "producer": "builtin"
+    },
+    {
+      "id": 3,
+      "name": "sun_vector_valid",
+      "unit": "1",
+      "producer": "builtin"
+    },
+    {
+      "id": 4,
+      "name": "sun_error_deg",
+      "unit": "deg",
+      "producer": "builtin"
+    },
+    {
+      "id": 5,
+      "name": "maneuver_reference_complete",
+      "unit": "1",
+      "producer": "builtin"
+    },
+    {
+      "id": 6,
+      "name": "attitude_error_deg",
+      "unit": "deg",
+      "producer": "builtin"
+    },
+    {
+      "id": 7,
+      "name": "hardware_fault_active",
+      "unit": "1",
+      "producer": "builtin"
+    },
+    {
+      "id": 8,
+      "name": "recovery_ready_active",
+      "unit": "1",
+      "producer": "builtin"
+    },
+    {
+      "id": 9,
+      "name": "attitude_timeout_active",
+      "unit": "1",
+      "producer": "builtin"
+    }
+  ],
+  "runtime_required_algorithms": [
+    "AC_Mag_Safe",
+    "AC_Thruster_PhasePlane6",
+    "ThrusterAllocator",
+    "ThrusterRateDamping",
+    "AC_Wheel_Speed",
+    "AD_OnlyBySTR",
+    "AD_STRGyroMEKF",
+    "Attitude_Guidance",
+    "TargetTrackGuidance",
+    "AC_Mag_Unload"
+  ],
+  "default_conditions": [
+    {
+      "name": "body_rate_good",
+      "bit": 0,
+      "producer": "builtin"
+    },
+    {
+      "name": "wheel_spinup_complete",
+      "bit": 1,
+      "producer": "builtin"
+    },
+    {
+      "name": "sun_acquired",
+      "bit": 2,
+      "producer": "builtin"
+    },
+    {
+      "name": "maneuver_complete",
+      "bit": 3,
+      "producer": "builtin"
+    },
+    {
+      "name": "hardware_fault",
+      "bit": 4,
+      "producer": "builtin"
+    },
+    {
+      "name": "attitude_timeout",
+      "bit": 5,
+      "producer": "builtin"
+    },
+    {
+      "name": "recovery_ready",
+      "bit": 6,
+      "producer": "builtin"
+    }
+  ],
+  "entry_actions": [
+    {
+      "name": "NONE",
+      "bit": 0
+    },
+    {
+      "name": "CAPTURE_SUN_REFERENCE",
+      "bit": 1
+    },
+    {
+      "name": "START_MANEUVER",
+      "bit": 2
+    },
+    {
+      "name": "HOLD_MANEUVER_TARGET",
+      "bit": 4
+    },
+    {
+      "name": "RESET_CONTROL_STATE",
+      "bit": 8
+    },
+    {
+      "name": "REQUEST_MOMENTUM_UNLOAD",
+      "bit": 16
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "determination.orbit_entry",
+      "axis": "determination",
+      "runtime": {
+        "profile_id": 1,
+        "profile_name": "orbit_entry"
+      },
+      "algorithm_ids": [
+        "AD_DoubleVectorDetermine",
+        "AD_DualStarTrackerDetermine",
+        "AD_Gyro_Jifen_QbiNew"
+      ],
+      "parameter_group_ids": [
+        "determination.orbit_entry"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "sun_sensor",
+            "magnetometer"
+          ],
+          [
+            "star_tracker"
+          ],
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": []
+      }
+    },
+    {
+      "id": "determination.normal",
+      "axis": "determination",
+      "runtime": {
+        "profile_id": 2,
+        "profile_name": "normal"
+      },
+      "algorithm_ids": [
+        "AD_DoubleVectorDetermine",
+        "AD_DualStarTrackerDetermine",
+        "AD_Gyro_Jifen_QbiNew"
+      ],
+      "parameter_group_ids": [
+        "determination.normal"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "star_tracker"
+          ],
+          [
+            "gyro"
+          ],
+          [
+            "sun_sensor",
+            "magnetometer"
+          ]
+        ],
+        "actuators": []
+      }
+    },
+    {
+      "id": "determination.observation",
+      "axis": "determination",
+      "runtime": {
+        "profile_id": 3,
+        "profile_name": "observation"
+      },
+      "algorithm_ids": [
+        "AD_STRGyroMEKF",
+        "AD_OnlyBySTR",
+        "AD_Gyro_Jifen_QbiNew"
+      ],
+      "parameter_group_ids": [
+        "determination.observation"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "star_tracker",
+            "gyro"
+          ],
+          [
+            "star_tracker"
+          ]
+        ],
+        "actuators": []
+      }
+    },
+    {
+      "id": "guidance.none",
+      "axis": "guidance",
+      "runtime": {
+        "profile_id": 0,
+        "profile_name": "none"
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "guidance.hold",
+      "axis": "guidance",
+      "runtime": {
+        "profile_id": 1,
+        "profile_name": "hold"
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "guidance.vector_frame",
+      "axis": "guidance",
+      "runtime": {
+        "profile_id": 2,
+        "profile_name": "vector_frame"
+      },
+      "algorithm_ids": [
+        "VectorFrameGuidance"
+      ],
+      "parameter_group_ids": [
+        "guidance.vector_frame"
+      ],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "guidance.attitude_maneuver",
+      "axis": "guidance",
+      "runtime": {
+        "profile_id": 3,
+        "profile_name": "attitude_maneuver"
+      },
+      "algorithm_ids": [
+        "Attitude_Guidance"
+      ],
+      "parameter_group_ids": [
+        "guidance.attitude_maneuver"
+      ],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "guidance.direct",
+      "axis": "guidance",
+      "runtime": {
+        "profile_id": 4,
+        "profile_name": "direct"
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "guidance.target_track",
+      "axis": "guidance",
+      "runtime": {
+        "profile_id": 5,
+        "profile_name": "target_track"
+      },
+      "algorithm_ids": [
+        "TargetTrackGuidance"
+      ],
+      "parameter_group_ids": [
+        "guidance.target_track"
+      ],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "control.magnetic.none",
+      "axis": "control.magnetic",
+      "runtime": {
+        "mode": 0
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "control.magnetic.safe",
+      "axis": "control.magnetic",
+      "runtime": {
+        "mode": 1
+      },
+      "algorithm_ids": [
+        "AC_Mag_Safe"
+      ],
+      "parameter_group_ids": [
+        "control.magnetic_safe"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "magnetometer"
+          ],
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": [
+          "magnetorquer"
+        ]
+      }
+    },
+    {
+      "id": "control.magnetic.speed_damping",
+      "axis": "control.magnetic",
+      "runtime": {
+        "mode": 2
+      },
+      "algorithm_ids": [
+        "AC_Mag_SpeedDamp"
+      ],
+      "parameter_group_ids": [
+        "control.magnetic_speed_damping"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "magnetometer"
+          ]
+        ],
+        "actuators": [
+          "magnetorquer"
+        ]
+      }
+    },
+    {
+      "id": "control.wheel.none",
+      "axis": "control.wheel",
+      "runtime": {
+        "mode": 0
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "control.wheel.speed",
+      "axis": "control.wheel",
+      "runtime": {
+        "mode": 1
+      },
+      "algorithm_ids": [
+        "AC_Wheel_Speed"
+      ],
+      "parameter_group_ids": [
+        "control.wheel_speed"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": [
+          "reaction_wheel"
+        ]
+      }
+    },
+    {
+      "id": "control.wheel.attitude",
+      "axis": "control.wheel",
+      "runtime": {
+        "mode": 2
+      },
+      "algorithm_ids": [
+        "AC_Wheel_PD",
+        "ReactionWheelAllocator"
+      ],
+      "parameter_group_ids": [
+        "control.wheel_attitude"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "star_tracker"
+          ],
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": [
+          "reaction_wheel"
+        ]
+      }
+    },
+    {
+      "id": "control.thruster.none",
+      "axis": "control.thruster",
+      "runtime": {
+        "mode": 0
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "control.thruster.rate_damping",
+      "axis": "control.thruster",
+      "runtime": {
+        "mode": 1
+      },
+      "algorithm_ids": [
+        "ThrusterRateDamping",
+        "ThrusterAllocator"
+      ],
+      "parameter_group_ids": [
+        "control.thruster_rate_damping"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": [
+          "thruster"
+        ]
+      }
+    },
+    {
+      "id": "control.thruster.phase_plane",
+      "axis": "control.thruster",
+      "runtime": {
+        "mode": 2
+      },
+      "algorithm_ids": [
+        "AC_Thruster_PhasePlane6",
+        "ThrusterAllocator"
+      ],
+      "parameter_group_ids": [
+        "control.thruster_phase_plane"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "star_tracker"
+          ],
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": [
+          "thruster"
+        ]
+      }
+    },
+    {
+      "id": "control.primary.none",
+      "axis": "control.primary",
+      "runtime": {
+        "channel": 0
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": []
+      }
+    },
+    {
+      "id": "control.primary.magnetic",
+      "axis": "control.primary",
+      "runtime": {
+        "channel": 1
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": [
+          "magnetorquer"
+        ]
+      }
+    },
+    {
+      "id": "control.primary.wheel",
+      "axis": "control.primary",
+      "runtime": {
+        "channel": 2
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": [
+          "reaction_wheel"
+        ]
+      }
+    },
+    {
+      "id": "control.primary.thruster",
+      "axis": "control.primary",
+      "runtime": {
+        "channel": 3
+      },
+      "algorithm_ids": [],
+      "parameter_group_ids": [],
+      "requirements": {
+        "sensor_alternatives": [],
+        "actuators": [
+          "thruster"
+        ]
+      }
+    },
+    {
+      "id": "control.overlay.momentum_unload",
+      "axis": "control.overlay",
+      "runtime": {
+        "manager": "AcMomentumUnloadManager"
+      },
+      "algorithm_ids": [
+        "AC_Mag_Unload"
+      ],
+      "parameter_group_ids": [
+        "control.momentum_unload"
+      ],
+      "requirements": {
+        "sensor_alternatives": [
+          [
+            "magnetometer"
+          ],
+          [
+            "gyro"
+          ]
+        ],
+        "actuators": [
+          "reaction_wheel",
+          "magnetorquer"
+        ]
+      }
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "determination.orbit_entry",
+      "stage": "determination",
+      "algorithm_id": "AD_DoubleVectorDetermine",
+      "role": "orbit_entry",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "target_sun_axis_b_unit",
+          "target": "params.target_sun_axis_b_unit",
+          "type": "vector3",
+          "unit": "1",
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "minimum_vector_norm",
+          "target": "params.double_vector.minimum_vector_norm",
+          "type": "number",
+          "unit": "mixed",
+          "minimum_exclusive": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "minimum_sine_squared",
+          "target": "params.double_vector.minimum_sine_squared",
+          "type": "number",
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "determination.normal",
+      "stage": "determination",
+      "algorithm_id": "AD_DualStarTrackerDetermine",
+      "role": "normal",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "target_sun_axis_b_unit",
+          "target": "params.target_sun_axis_b_unit",
+          "type": "vector3",
+          "unit": "1",
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "maximum_disagreement_rad",
+          "target": "params.dual_star.maximum_disagreement_rad",
+          "type": "number",
+          "unit": "rad",
+          "minimum": 0.0,
+          "maximum": 3.141592653589793,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "determination.observation",
+      "stage": "determination",
+      "algorithm_id": "AD_STRGyroMEKF",
+      "role": "observation",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "gyro_angle_random_walk_rad_sqrt_s",
+          "target": "params.mekf.gyro_angle_random_walk_rad_sqrt_s",
+          "type": "number",
+          "unit": "rad/sqrt(s)",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "star_tracker_noise_rad",
+          "target": "params.mekf.star_tracker_noise_rad",
+          "type": "vector3",
+          "unit": "rad",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "guidance.vector_frame",
+      "stage": "guidance",
+      "algorithm_id": "VectorFrameGuidance",
+      "role": "vector_frame",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "primary_axis_b",
+          "target": "params.vector_frame.primary_axis_b",
+          "type": "vector3",
+          "unit": "1",
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "secondary_axis_b",
+          "target": "params.vector_frame.secondary_axis_b",
+          "type": "vector3",
+          "unit": "1",
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "projection_enter_threshold",
+          "target": "params.vector_frame.projection_enter_threshold",
+          "type": "number",
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "projection_exit_threshold",
+          "target": "params.vector_frame.projection_exit_threshold",
+          "type": "number",
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "maximum_reference_rate_rad_s",
+          "target": "params.vector_frame.maximum_reference_rate_rad_s",
+          "type": "number",
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "maximum_reference_acceleration_rad_s2",
+          "target": "params.vector_frame.maximum_reference_acceleration_rad_s2",
+          "type": "number",
+          "unit": "rad/s^2",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "guidance.attitude_maneuver",
+      "stage": "guidance",
+      "algorithm_id": "Attitude_Guidance",
+      "role": "attitude_maneuver",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "accel_time_s",
+          "target": "params.attitude_maneuver.accel_time_s",
+          "type": "number",
+          "unit": "s",
+          "minimum_exclusive": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "coast_time_s",
+          "target": "params.attitude_maneuver.coast_time_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "guidance.target_track",
+      "stage": "guidance",
+      "algorithm_id": "TargetTrackGuidance",
+      "role": "target_track",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "carrier_c_i2n_row_major",
+          "target": "params.target_track.carrier_c_i2n_row_major",
+          "type": "matrix3x3",
+          "unit": "1",
+          "required": true,
+          "change_class": "architecture"
+        }
+      ]
+    },
+    {
+      "id": "control.magnetic_speed_damping",
+      "stage": "control",
+      "algorithm_id": "AC_Mag_SpeedDamp",
+      "role": "magnetic_speed_damping",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "p0_a_m2",
+          "target": "calc_params.magnetic_speed_damping.p0_a_m2",
+          "type": "number",
+          "unit": "A m^2",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "control.magnetic_safe",
+      "stage": "control",
+      "algorithm_id": "AC_Mag_Safe",
+      "role": "magnetic_safe",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "dipole_limit_a_m2",
+          "target": "calc_params.magnetic_safe.dipole_limit_a_m2",
+          "type": "number",
+          "unit": "A m^2",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "feedback_gain_damping",
+          "target": "calc_params.magnetic_safe.feedback_gain_damping",
+          "type": "number",
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "reference_rate_gain_damping",
+          "target": "calc_params.magnetic_safe.reference_rate_gain_damping",
+          "type": "number",
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "feedback_gain_capture",
+          "target": "calc_params.magnetic_safe.feedback_gain_capture",
+          "type": "number",
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "reference_rate_gain_capture",
+          "target": "calc_params.magnetic_safe.reference_rate_gain_capture",
+          "type": "number",
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "sun_capture_gain",
+          "target": "calc_params.magnetic_safe.sun_capture_gain",
+          "type": "number",
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "angle_gate_low_deg",
+          "target": "calc_params.magnetic_safe.angle_gate_low_deg",
+          "type": "number",
+          "unit": "deg",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "angle_gate_high_deg",
+          "target": "calc_params.magnetic_safe.angle_gate_high_deg",
+          "type": "number",
+          "unit": "deg",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "control.wheel_speed",
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_Speed",
+      "role": "wheel_speed",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "kp_nm_per_rpm",
+          "target": "calc_params.wheel_speed.kp_nm_per_rpm",
+          "type": "number",
+          "unit": "N m/rpm",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "ki_nm_per_rpm_s",
+          "target": "calc_params.wheel_speed.ki_nm_per_rpm_s",
+          "type": "number",
+          "unit": "N m/(rpm s)",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "integral_limit_rpm_s",
+          "target": "calc_params.wheel_speed.integral_limit_rpm_s",
+          "type": "number",
+          "unit": "rpm s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "momentum_limit_fraction",
+          "target": "calc_params.wheel_speed.momentum_limit_fraction",
+          "type": "number",
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "project_to_nullspace",
+          "target": "calc_params.wheel_speed.project_to_nullspace",
+          "type": "boolean_int",
+          "unit": null,
+          "minimum": 0,
+          "maximum": 1,
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "feedback_source",
+          "target": "calc_params.wheel_speed.feedback_source",
+          "type": "enum",
+          "unit": null,
+          "allowed_values": [
+            "GNC_WHEEL_SPEED_FEEDBACK_CONTINUOUS_SI",
+            "GNC_WHEEL_SPEED_FEEDBACK_QUANTIZED_DISPLAY"
+          ],
+          "required": true,
+          "change_class": "architecture"
+        }
+      ]
+    },
+    {
+      "id": "control.wheel_attitude",
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_PD",
+      "role": "attitude_tracking",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "kp_nm",
+          "target": "calc_params.wheel_attitude.kp_nm",
+          "type": "vector3",
+          "unit": "N m per body axis",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "kd_nms",
+          "target": "calc_params.wheel_attitude.kd_nms",
+          "type": "vector3",
+          "unit": "N m s per body axis",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "control.thruster_rate_damping",
+      "stage": "control",
+      "algorithm_id": "ThrusterRateDamping",
+      "role": "thruster_rate_damping",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "rate_enter_rad_s",
+          "target": "calc_params.thruster_rate_damping.rate_enter_rad_s",
+          "type": "number",
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "rate_exit_rad_s",
+          "target": "calc_params.thruster_rate_damping.rate_exit_rad_s",
+          "type": "number",
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "pulse_high_s",
+          "target": "calc_params.thruster_rate_damping.pulse_high_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "pulse_hold_s",
+          "target": "calc_params.thruster_rate_damping.pulse_hold_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "control.thruster_phase_plane",
+      "stage": "control",
+      "algorithm_id": "AC_Thruster_PhasePlane6",
+      "role": "thruster_phase_plane",
+      "binding_scope": "mode_profile",
+      "fields": [
+        {
+          "name": "attitude_increment_rad",
+          "target": "calc_params.thruster_phase_plane.attitude_increment_rad",
+          "type": "number",
+          "unit": "rad",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "attitude_threshold_low_rad",
+          "target": "calc_params.thruster_phase_plane.attitude_threshold_low_rad",
+          "type": "number",
+          "unit": "rad",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "attitude_threshold_high_rad",
+          "target": "calc_params.thruster_phase_plane.attitude_threshold_high_rad",
+          "type": "number",
+          "unit": "rad",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "rate_deadband_rad_s",
+          "target": "calc_params.thruster_phase_plane.rate_deadband_rad_s",
+          "type": "number",
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "rate_threshold_low_rad_s",
+          "target": "calc_params.thruster_phase_plane.rate_threshold_low_rad_s",
+          "type": "number",
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "rate_threshold_high_rad_s",
+          "target": "calc_params.thruster_phase_plane.rate_threshold_high_rad_s",
+          "type": "number",
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "phase_slope_low_s",
+          "target": "calc_params.thruster_phase_plane.phase_slope_low_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "phase_slope_high_s",
+          "target": "calc_params.thruster_phase_plane.phase_slope_high_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "pulse_max_s",
+          "target": "calc_params.thruster_phase_plane.pulse_max_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "pulse_min_s",
+          "target": "calc_params.thruster_phase_plane.pulse_min_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    },
+    {
+      "id": "control.momentum_unload",
+      "stage": "control",
+      "algorithm_id": "AC_Mag_Unload",
+      "role": "momentum_unload",
+      "binding_scope": "manager_global",
+      "fields": [
+        {
+          "name": "release_gain_per_s",
+          "target": "momentum_unload.release_gain_per_s",
+          "type": "number",
+          "unit": "1/s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "minimum_field_t",
+          "target": "momentum_unload.minimum_field_t",
+          "type": "number",
+          "unit": "T",
+          "minimum_exclusive": 0.0,
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "alignment_cosine_limit",
+          "target": "momentum_unload.alignment_cosine_limit",
+          "type": "number",
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "required": true,
+          "change_class": "architecture"
+        },
+        {
+          "name": "enter_momentum_nms",
+          "target": "momentum_unload.enter_momentum_nms",
+          "type": "number",
+          "unit": "N m s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "exit_momentum_nms",
+          "target": "momentum_unload.exit_momentum_nms",
+          "type": "number",
+          "unit": "N m s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "enter_dwell_s",
+          "target": "momentum_unload.enter_dwell_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        },
+        {
+          "name": "exit_dwell_s",
+          "target": "momentum_unload.exit_dwell_s",
+          "type": "number",
+          "unit": "s",
+          "minimum": 0.0,
+          "required": true,
+          "change_class": "tunable"
+        }
+      ]
+    }
+  ],
+  "condition_gate_contract": {
+    "schema_version": "gnc_transition_gates/1.0",
+    "authoritative_implementation": "gnc_skills/skills/common/scripts/transition_gates.py",
+    "runtime_evaluator": "src/AcConditionGates.c",
+    "generated_table": "src/AcConditionGates.generated.c",
+    "section": "work_mode_table.json.condition_gates",
+    "primitives": [
+      "threshold",
+      "timeout",
+      "command",
+      "flag",
+      "recovery",
+      "extension"
+    ],
+    "comparators": [
+      "lt",
+      "le",
+      "gt",
+      "ge",
+      "eq",
+      "ne"
+    ],
+    "validity_tokens": [
+      "attitude",
+      "rate",
+      "gps",
+      "sun_vector",
+      "magnetic_field",
+      "wheel_feedback"
+    ],
+    "flags": [
+      "maneuver_reference_complete",
+      "momentum_unload_requested"
+    ],
+    "faults": [
+      "sensor",
+      "actuator",
+      "configuration",
+      "execution"
+    ],
+    "first_task_condition_bit": 10,
+    "last_condition_bit": 31,
+    "guide": "docs/TRANSITION_GATES.md"
+  },
+  "task_extension_hooks": {
+    "generated_dispatch": "src/AcTaskExtensions.generated.c",
+    "section": "work_mode_table.json.task_extensions",
+    "kinds": {
+      "condition_producer": "mission",
+      "mode_action": "mission"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+Reached CmdScript EOF at Time = 0.000000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is   0% Complete at Time =        0.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  10% Complete at Time =      700.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  20% Complete at Time =     1400.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  30% Complete at Time =     2100.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  40% Complete at Time =     2800.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  50% Complete at Time =     3500.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  60% Complete at Time =     4200.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  70% Complete at Time =     4900.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  80% Complete at Time =     5600.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is  90% Complete at Time =     6300.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l2-001/trials/t02-inertial-roll-reference/InOut/ is 100% Complete at Time =     7000.000
+     Total Run Time =     38.00 sec
+     Sim Speed =   184.21 x Real

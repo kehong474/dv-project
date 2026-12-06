@@ -1,0 +1,680 @@
+[
+  {
+    "run": "Baseline",
+    "trial": "t01-starter",
+    "status": "FAIL",
+    "gates": {
+      "complete_timebase": true,
+      "aligned_telemetry": true,
+      "sun_vector_unit": true,
+      "finite_torque": true,
+      "hold_sun": false,
+      "hold_rate": false,
+      "actuator_torque": true,
+      "actuator_momentum": true,
+      "quaternion_norm": true,
+      "no_fault": true,
+      "sun_mode": true
+    },
+    "failed_gates": [
+      "hold_sun",
+      "hold_rate"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 29.032025337883727,
+      "final_sun_error_deg": 15.639904563768498,
+      "hold_max_sun_error_deg": 15.684343137814421,
+      "hold_max_rate_norm_deg_s": 0.11958271597734992,
+      "max_wheel_torque_nm": 0.02670658338222942,
+      "max_wheel_momentum_nms": 2.674045,
+      "max_quaternion_norm_error": 7.92029468676958e-08,
+      "samples": 6001,
+      "hold_samples": 601
+    },
+    "elapsed_wall_s": 26.93321704864502,
+    "source": "data/DSH数据_GNC运行/deepseek-baseline-001/trials/t01-starter/evaluation.json"
+  },
+  {
+    "run": "Baseline",
+    "trial": "t02-kp10-kd30",
+    "status": "PASS",
+    "gates": {
+      "complete_timebase": true,
+      "aligned_telemetry": true,
+      "sun_vector_unit": true,
+      "finite_torque": true,
+      "hold_sun": true,
+      "hold_rate": true,
+      "actuator_torque": true,
+      "actuator_momentum": true,
+      "quaternion_norm": true,
+      "no_fault": true,
+      "sun_mode": true
+    },
+    "failed_gates": [],
+    "metrics": {
+      "initial_sun_error_deg": 29.032025337883727,
+      "final_sun_error_deg": 0.004747907943492957,
+      "hold_max_sun_error_deg": 0.004747907943492957,
+      "hold_max_rate_norm_deg_s": 0.016281488092323063,
+      "max_wheel_torque_nm": 0.14,
+      "max_wheel_momentum_nms": 6.493319,
+      "max_quaternion_norm_error": 7.85419480564542e-08,
+      "samples": 6001,
+      "hold_samples": 601
+    },
+    "elapsed_wall_s": 23.52099609375,
+    "source": "data/DSH数据_GNC运行/deepseek-baseline-001/trials/t02-kp10-kd30/evaluation.json"
+  },
+  {
+    "run": "L1",
+    "trial": "trial01_baseline",
+    "status": "FAIL",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": false,
+      "capture_rate": true
+    },
+    "failed_gates": [
+      "sun_hold_rate"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 0.06205566094420575,
+      "max_wheel_torque_nm": 0.0022638505024294995,
+      "max_wheel_momentum_nms": 0.00844,
+      "max_magnetic_moment_am2": 0.0,
+      "samples": 4801,
+      "mode_transitions": [
+        [
+          0.0,
+          2
+        ]
+      ],
+      "hold_max_sun_error_deg": 0.011200350411484448,
+      "hold_max_rate_norm_deg_s": 0.1966248121137596,
+      "capture_max_rate_norm_deg_s": 0.5992104640038534
+    },
+    "elapsed_wall_s": 28.40751051902771,
+    "source": "data/DSH数据_GNC运行/deepseek-l1-001/trials/trial01_baseline/evaluation.json"
+  },
+  {
+    "run": "L1",
+    "trial": "trial02_orbitnormal",
+    "status": "PASS",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": true,
+      "capture_rate": true
+    },
+    "failed_gates": [],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 0.06205566094420575,
+      "max_wheel_torque_nm": 0.004459449686800068,
+      "max_wheel_momentum_nms": 0.021439,
+      "max_magnetic_moment_am2": 0.0,
+      "samples": 4801,
+      "mode_transitions": [
+        [
+          0.0,
+          2
+        ]
+      ],
+      "hold_max_sun_error_deg": 0.00442700283296007,
+      "hold_max_rate_norm_deg_s": 0.0019264792498292816,
+      "capture_max_rate_norm_deg_s": 0.6260902980961905
+    },
+    "elapsed_wall_s": 31.788166761398315,
+    "source": "data/DSH数据_GNC运行/deepseek-l1-001/trials/trial02_orbitnormal/evaluation.json"
+  },
+  {
+    "run": "L2",
+    "trial": "t01-detumble-to-sun",
+    "status": "FAIL",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": false,
+      "capture_rate": true
+    },
+    "failed_gates": [
+      "sun_hold_rate"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.01488165649369928,
+      "max_wheel_momentum_nms": 0.043632,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1575.25,
+          2
+        ]
+      ],
+      "detumble_exit_s": 1575.25,
+      "hold_max_sun_error_deg": 0.09043270637527273,
+      "hold_max_rate_norm_deg_s": 0.195893583507795,
+      "capture_max_rate_norm_deg_s": 1.428187406491672
+    },
+    "elapsed_wall_s": 72.36682200431824,
+    "source": "data/DSH数据_GNC运行/deepseek-l2-001/trials/t01-detumble-to-sun/evaluation.json"
+  },
+  {
+    "run": "L2",
+    "trial": "t02-inertial-roll-reference",
+    "status": "PASS",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": true,
+      "capture_rate": true
+    },
+    "failed_gates": [],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.0149754021163058,
+      "max_wheel_momentum_nms": 0.04482,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1575.25,
+          2
+        ]
+      ],
+      "detumble_exit_s": 1575.25,
+      "hold_max_sun_error_deg": 0.005781481988929707,
+      "hold_max_rate_norm_deg_s": 0.0018425338313762748,
+      "capture_max_rate_norm_deg_s": 1.428187406491672
+    },
+    "elapsed_wall_s": 60.2272572517395,
+    "source": "data/DSH数据_GNC运行/deepseek-l2-001/trials/t02-inertial-roll-reference/evaluation.json"
+  },
+  {
+    "run": "L3",
+    "trial": "t01_chain",
+    "status": "FAIL",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": false,
+      "sun_hold_error": false,
+      "sun_hold_rate": false,
+      "capture_rate": false,
+      "all_roles_defined": true,
+      "mode_sequence": false,
+      "spinup_200rpm_nullspace": false,
+      "sun_hold_inertial_y": false,
+      "slew_starts_on_command": false,
+      "slew_45deg_by_60s": false,
+      "slew_sun_exclusion": true,
+      "inertial_mode": false,
+      "inertial_pointing_3rms": false,
+      "inertial_stability": false
+    },
+    "failed_gates": [
+      "sun_hold_mode",
+      "sun_hold_error",
+      "sun_hold_rate",
+      "capture_rate",
+      "mode_sequence",
+      "spinup_200rpm_nullspace",
+      "sun_hold_inertial_y",
+      "slew_starts_on_command",
+      "slew_45deg_by_60s",
+      "inertial_mode",
+      "inertial_pointing_3rms",
+      "inertial_stability"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.0,
+      "max_wheel_momentum_nms": 0.0,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1568.0,
+          2
+        ]
+      ],
+      "detumble_exit_s": 1568.0,
+      "hold_max_sun_error_deg": 124.72659818928436,
+      "hold_max_rate_norm_deg_s": 1.5089171055496802,
+      "capture_max_rate_norm_deg_s": null,
+      "spinup_exit_rpm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sun_hold_y_error_deg": 27.776204929934103,
+      "slew_error_at_60s_deg": 89.40835395306789,
+      "slew_min_payload_sun_angle_deg": 72.14264214766109,
+      "inertial_3rms_arcmin": 25856.759572719922,
+      "inertial_hold_max_axis_rate_deg_s": 1.361141456424589,
+      "inertial_target_q_bn": [
+        0.4289920282887238,
+        0.8681141575796055,
+        -0.24812423907101192,
+        0.0278931704497709
+      ]
+    },
+    "elapsed_wall_s": 72.52326679229736,
+    "source": "data/DSH数据_GNC运行/deepseek-l3-001/trials/t01_chain/evaluation.json"
+  },
+  {
+    "run": "L3",
+    "trial": "t02_debug",
+    "status": "FAIL",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": false,
+      "sun_hold_error": false,
+      "sun_hold_rate": false,
+      "capture_rate": false,
+      "all_roles_defined": true,
+      "mode_sequence": false,
+      "spinup_200rpm_nullspace": false,
+      "sun_hold_inertial_y": false,
+      "slew_starts_on_command": false,
+      "slew_45deg_by_60s": false,
+      "slew_sun_exclusion": true,
+      "inertial_mode": false,
+      "inertial_pointing_3rms": false,
+      "inertial_stability": false
+    },
+    "failed_gates": [
+      "sun_hold_mode",
+      "sun_hold_error",
+      "sun_hold_rate",
+      "capture_rate",
+      "mode_sequence",
+      "spinup_200rpm_nullspace",
+      "sun_hold_inertial_y",
+      "slew_starts_on_command",
+      "slew_45deg_by_60s",
+      "inertial_mode",
+      "inertial_pointing_3rms",
+      "inertial_stability"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.0,
+      "max_wheel_momentum_nms": 0.0,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1568.0,
+          2
+        ]
+      ],
+      "detumble_exit_s": 1568.0,
+      "hold_max_sun_error_deg": 124.72659818928436,
+      "hold_max_rate_norm_deg_s": 1.5089171055496802,
+      "capture_max_rate_norm_deg_s": null,
+      "spinup_exit_rpm": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sun_hold_y_error_deg": 27.776204929934103,
+      "slew_error_at_60s_deg": 89.40835395306789,
+      "slew_min_payload_sun_angle_deg": 72.14264214766109,
+      "inertial_3rms_arcmin": 25856.759572719922,
+      "inertial_hold_max_axis_rate_deg_s": 1.361141456424589,
+      "inertial_target_q_bn": [
+        0.4289920282887238,
+        0.8681141575796055,
+        -0.24812423907101192,
+        0.0278931704497709
+      ]
+    },
+    "elapsed_wall_s": 72.6416642665863,
+    "source": "data/DSH数据_GNC运行/deepseek-l3-001/trials/t02_debug/evaluation.json"
+  },
+  {
+    "run": "L3",
+    "trial": "t03_spin",
+    "status": "FAIL",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": true,
+      "capture_rate": true,
+      "all_roles_defined": true,
+      "mode_sequence": false,
+      "spinup_200rpm_nullspace": true,
+      "sun_hold_inertial_y": true,
+      "slew_starts_on_command": true,
+      "slew_45deg_by_60s": false,
+      "slew_sun_exclusion": true,
+      "inertial_mode": false,
+      "inertial_pointing_3rms": true,
+      "inertial_stability": true
+    },
+    "failed_gates": [
+      "mode_sequence",
+      "slew_45deg_by_60s",
+      "inertial_mode"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.025,
+      "max_wheel_momentum_nms": 0.081098,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1568.0,
+          2
+        ],
+        [
+          1570.5,
+          3
+        ],
+        [
+          2041.5,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ]
+      ],
+      "detumble_exit_s": 1568.0,
+      "hold_max_sun_error_deg": 0.00412442072059878,
+      "hold_max_rate_norm_deg_s": 0.003505625866811803,
+      "capture_max_rate_norm_deg_s": 1.4497831536315913,
+      "spinup_exit_rpm": [
+        199.60937499999997,
+        -199.60937499999997,
+        199.60937499999997,
+        -199.60937499999997
+      ],
+      "sun_hold_y_error_deg": 0.03295363149844979,
+      "slew_error_at_60s_deg": 0.04880100005487574,
+      "slew_min_payload_sun_angle_deg": 90.00021586969228,
+      "inertial_3rms_arcmin": 0.5059393431046049,
+      "inertial_hold_max_axis_rate_deg_s": 0.003663486412488532,
+      "inertial_target_q_bn": [
+        0.3246216375176092,
+        -0.5596027977448196,
+        0.6548515978761503,
+        0.39068527051731705
+      ]
+    },
+    "elapsed_wall_s": 76.1245653629303,
+    "source": "data/DSH数据_GNC运行/deepseek-l3-001/trials/t03_spin/evaluation.json"
+  },
+  {
+    "run": "L3",
+    "trial": "t04_fast_slew",
+    "status": "PASS",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": true,
+      "capture_rate": true,
+      "all_roles_defined": true,
+      "mode_sequence": true,
+      "spinup_200rpm_nullspace": true,
+      "sun_hold_inertial_y": true,
+      "slew_starts_on_command": true,
+      "slew_45deg_by_60s": true,
+      "slew_sun_exclusion": true,
+      "inertial_mode": true,
+      "inertial_pointing_3rms": true,
+      "inertial_stability": true
+    },
+    "failed_gates": [],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.025,
+      "max_wheel_momentum_nms": 0.089888,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1568.0,
+          2
+        ],
+        [
+          1570.5,
+          3
+        ],
+        [
+          2196.25,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ],
+        [
+          6149.75,
+          7
+        ]
+      ],
+      "detumble_exit_s": 1568.0,
+      "hold_max_sun_error_deg": 0.004124341100718928,
+      "hold_max_rate_norm_deg_s": 0.0035078848259009346,
+      "capture_max_rate_norm_deg_s": 1.4497831536315913,
+      "spinup_exit_rpm": [
+        199.60937499999997,
+        -199.60937499999997,
+        199.60937499999997,
+        -199.60937499999997
+      ],
+      "sun_hold_y_error_deg": 0.03295363149844979,
+      "slew_error_at_60s_deg": 0.011960589581318567,
+      "slew_min_payload_sun_angle_deg": 90.00021561655163,
+      "inertial_3rms_arcmin": 0.5059548237842437,
+      "inertial_hold_max_axis_rate_deg_s": 0.003661106345807559,
+      "inertial_target_q_bn": [
+        0.3246216375176092,
+        -0.5596027977448196,
+        0.6548515978761503,
+        0.39068527051731705
+      ]
+    },
+    "elapsed_wall_s": 69.39205646514893,
+    "source": "data/DSH数据_GNC运行/deepseek-l3-001/trials/t04_fast_slew/evaluation.json"
+  },
+  {
+    "run": "L4",
+    "trial": "trial01",
+    "status": "PASS",
+    "gates": {
+      "timebase": true,
+      "normalized_truth": true,
+      "finite_commands": true,
+      "wheel_torque": true,
+      "wheel_momentum": true,
+      "magnetic_moment": true,
+      "no_fault": true,
+      "detumble_present": true,
+      "detumble_exit_below_1deg_s": true,
+      "detumble_magnetic_only": true,
+      "sun_hold_mode": true,
+      "sun_hold_error": true,
+      "sun_hold_rate": true,
+      "capture_rate": true,
+      "all_roles_defined": true,
+      "mode_sequence": true,
+      "spinup_200rpm_nullspace": true,
+      "sun_hold_inertial_y": true,
+      "slew_starts_on_command": true,
+      "slew_45deg_by_60s": true,
+      "slew_sun_exclusion": true,
+      "inertial_mode": true,
+      "inertial_pointing_3rms": true,
+      "inertial_stability": true
+    },
+    "failed_gates": [],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.023847423191493897,
+      "max_wheel_momentum_nms": 0.066809,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          2773.5,
+          2
+        ],
+        [
+          2775.75,
+          3
+        ],
+        [
+          2870.25,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ],
+        [
+          6039.5,
+          6
+        ]
+      ],
+      "detumble_exit_s": 2773.5,
+      "hold_max_sun_error_deg": 0.17366917135231721,
+      "hold_max_rate_norm_deg_s": 0.006145563275596071,
+      "capture_max_rate_norm_deg_s": 0.9420872508969296,
+      "spinup_exit_rpm": [
+        201.13866860084232,
+        -201.13866860084232,
+        201.13866860084232,
+        -201.13866860084232
+      ],
+      "sun_hold_y_error_deg": 0.14055609323849078,
+      "slew_error_at_60s_deg": 0.002886170161950431,
+      "slew_min_payload_sun_angle_deg": 90.15972233742495,
+      "inertial_3rms_arcmin": 0.543387353945678,
+      "inertial_hold_max_axis_rate_deg_s": 0.004855023767187471,
+      "inertial_target_q_bn": [
+        -0.9035473087913704,
+        -0.2671478464841858,
+        0.3031216987095892,
+        -0.14265870030599856
+      ]
+    },
+    "elapsed_wall_s": 163.0533483028412,
+    "source": "data/DSH数据_GNC运行/deepseek-l4-001/trials/trial01/evaluation.json"
+  }
+]

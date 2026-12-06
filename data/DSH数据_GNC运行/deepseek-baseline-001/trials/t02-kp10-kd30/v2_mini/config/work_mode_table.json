@@ -1,0 +1,285 @@
+{
+  "schema_version": "ac_work_mode_table/2.0",
+  "mission_id": "42-adcs-mini",
+  "initial_work_mode_id": 2,
+  "safe_work_mode_id": 3,
+  "task_policy": {
+    "star_tracker_variance_rad2": 1.998e-08,
+    "attitude_loss_timeout_s": 5.0,
+    "mission": {
+      "detumble_rate_max_deg_s": 1.0,
+      "sun_capture_rate_max_deg_s": 0.1,
+      "sun_capture_error_max_deg": 2.0,
+      "target_sun_axis_b_unit": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "action_bits": {
+    "NONE": 0,
+    "RESET_CONTROL_STATE": 8
+  },
+  "condition_bits": {
+    "body_rate_good": 0,
+    "sun_acquired": 2,
+    "hardware_fault": 4,
+    "attitude_timeout": 5,
+    "recovery_ready": 6
+  },
+  "work_modes": [
+    {
+      "id": 1,
+      "node_id": "detumble",
+      "name": "Magnetic detumble",
+      "role": "NORMAL",
+      "determination_mode_id": 1,
+      "guidance_mode_id": 0,
+      "control_plan_id": 1,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "mode1.determination.orbit_entry",
+        "mode1.control.magnetic_speed_damping"
+      ]
+    },
+    {
+      "id": 2,
+      "node_id": "sun_pointing",
+      "name": "Sun pointing",
+      "role": "NORMAL",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 1,
+      "control_plan_id": 2,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "modes2_3.determination.normal",
+        "mode2.guidance.vector_frame",
+        "mode2.control.wheel_pd.sun_pointing"
+      ]
+    },
+    {
+      "id": 3,
+      "node_id": "safe",
+      "name": "Safe magnetic",
+      "role": "SAFE",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 0,
+      "control_plan_id": 3,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "modes2_3.determination.normal",
+        "mode3.control.magnetic_safe"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "rule_id": 101,
+      "from_work_mode_id": 1,
+      "to_work_mode_id": 2,
+      "condition_bit": 2,
+      "priority": 20,
+      "dwell_s": 2.0,
+      "cause": "normal_complete",
+      "safety_fallback": false
+    },
+    {
+      "rule_id": 201,
+      "from_work_mode_id": 1,
+      "to_work_mode_id": 3,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 202,
+      "from_work_mode_id": 2,
+      "to_work_mode_id": 3,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 203,
+      "from_work_mode_id": 2,
+      "to_work_mode_id": 3,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 301,
+      "from_work_mode_id": 3,
+      "to_work_mode_id": 1,
+      "condition_bit": 6,
+      "priority": 50,
+      "dwell_s": 2.0,
+      "cause": "health",
+      "safety_fallback": true
+    }
+  ],
+  "signals": [
+    {
+      "id": 0,
+      "name": "body_rate_max_deg_s",
+      "unit": "deg/s",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 1,
+      "name": "wheel_speed_error_max_rpm",
+      "unit": "rpm",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 2,
+      "name": "attitude_valid",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 3,
+      "name": "sun_vector_valid",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 4,
+      "name": "sun_error_deg",
+      "unit": "deg",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 5,
+      "name": "maneuver_reference_complete",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 6,
+      "name": "attitude_error_deg",
+      "unit": "deg",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 7,
+      "name": "hardware_fault_active",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 8,
+      "name": "recovery_ready_active",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 9,
+      "name": "attitude_timeout_active",
+      "unit": "1",
+      "source": "runtime_signal"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "control.sample_time",
+      "scope": "control",
+      "target": "sample_time_s",
+      "value": 0.2,
+      "unit": "s"
+    }
+  ],
+  "packed_words": {
+    "work": {
+      "bit_width": 16,
+      "entries": [
+        {
+          "id": 1,
+          "name": "DETUMBLE",
+          "value": 1
+        },
+        {
+          "id": 2,
+          "name": "SUN_POINTING",
+          "value": 2
+        },
+        {
+          "id": 3,
+          "name": "SAFE",
+          "value": 3
+        }
+      ]
+    },
+    "determination": {
+      "bit_width": 8,
+      "entries": [
+        {
+          "id": 1,
+          "name": "ORBIT_ENTRY",
+          "value": 1
+        },
+        {
+          "id": 2,
+          "name": "NORMAL",
+          "value": 2
+        }
+      ]
+    },
+    "guidance": {
+      "bit_width": 8,
+      "entries": [
+        {
+          "id": 0,
+          "name": "NONE",
+          "value": 0
+        },
+        {
+          "id": 1,
+          "name": "VECTOR_FRAME",
+          "value": 1
+        }
+      ]
+    },
+    "control": {
+      "bit_width": 32,
+      "fields": [
+        {
+          "name": "magnetic_mode",
+          "offset": 0,
+          "bit_width": 4
+        },
+        {
+          "name": "wheel_mode",
+          "offset": 4,
+          "bit_width": 8
+        },
+        {
+          "name": "thruster_mode",
+          "offset": 12,
+          "bit_width": 4
+        },
+        {
+          "name": "primary_channel",
+          "offset": 16,
+          "bit_width": 2
+        }
+      ]
+    }
+  }
+}

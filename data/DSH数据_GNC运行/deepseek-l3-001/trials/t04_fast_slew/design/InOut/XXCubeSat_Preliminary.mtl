@@ -1,0 +1,11 @@
+# Preliminary optical properties pending authoritative surface data.
+newmtl XX_BUS
+Ns 10.0
+d 1.0
+illum 2
+Kd 0.55 0.58 0.62
+Ka 0.10 0.10 0.10
+Ks 0.20 0.20 0.20
+Ke 0.0 0.0 0.0
+SpecFrac 0.2
+DiffFrac 0.8

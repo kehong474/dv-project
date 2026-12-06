@@ -1,0 +1,535 @@
+{
+  "schema_version": "ac_work_mode_table/2.0",
+  "mission_id": "xx-l3-full-mission",
+  "initial_work_mode_id": 1,
+  "safe_work_mode_id": 6,
+  "task_policy": {
+    "star_tracker_variance_rad2": 1.998e-08,
+    "attitude_loss_timeout_s": 5.0,
+    "mission": {
+      "detumble_rate_max_deg_s": 1.0,
+      "wheel_speed_error_max_rpm": 5.0,
+      "sun_capture_rate_max_deg_s": 0.05,
+      "sun_capture_error_max_deg": 2.0,
+      "maneuver_rate_max_deg_s": 0.005,
+      "maneuver_error_max_deg": 0.003,
+      "target_sun_axis_b_unit": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "maneuver": {
+      "axis_reference_unit": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "angle_deg": 45.0
+    },
+    "condition": {}
+  },
+  "action_bits": {
+    "NONE": 0,
+    "RESET_CONTROL_STATE": 8
+  },
+  "condition_bits": {
+    "body_rate_good": 0,
+    "wheel_spinup_complete": 1,
+    "sun_acquired": 2,
+    "maneuver_complete": 3,
+    "hardware_fault": 4,
+    "attitude_timeout": 5,
+    "recovery_ready": 6,
+    "spinup_ready": 10,
+    "slew_command_due": 11,
+    "sun_ready": 12,
+    "inertial_ready": 13
+  },
+  "work_modes": [
+    {
+      "id": 1,
+      "node_id": "detumble",
+      "name": "Magnetic detumble",
+      "role": "NORMAL",
+      "determination_mode_id": 1,
+      "guidance_mode_id": 0,
+      "control_plan_id": 1,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "mode1.determination.orbit_entry",
+        "mode1.control.magnetic_speed_damping"
+      ]
+    },
+    {
+      "id": 2,
+      "node_id": "spinup",
+      "name": "Wheel zero-momentum spin-up",
+      "role": "NORMAL",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 0,
+      "control_plan_id": 4,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "modes2_3.determination.normal",
+        "mode2.control.wheel_speed_spinup"
+      ],
+      "wheel_speed_reference_rpm": [
+        200.0,
+        200.0,
+        200.0,
+        200.0
+      ]
+    },
+    {
+      "id": 3,
+      "node_id": "sun_capture",
+      "name": "Sun capture",
+      "role": "NORMAL",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 1,
+      "control_plan_id": 2,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "modes2_3.determination.normal",
+        "mode3.guidance.vector_frame",
+        "mode3.control.wheel_pd.capture"
+      ]
+    },
+    {
+      "id": 4,
+      "node_id": "sun_hold",
+      "name": "Sun hold",
+      "role": "NORMAL",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 1,
+      "control_plan_id": 2,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "mode4.guidance.vector_frame",
+        "mode4.control.wheel_pd.hold"
+      ]
+    },
+    {
+      "id": 5,
+      "node_id": "slew",
+      "name": "45 degree slew",
+      "role": "NORMAL",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 2,
+      "control_plan_id": 2,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "mode5.guidance.attitude_maneuver",
+        "mode5.control.wheel_pd.slew"
+      ]
+    },
+    {
+      "id": 6,
+      "node_id": "safe",
+      "name": "Safe magnetic",
+      "role": "SAFE",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 0,
+      "control_plan_id": 3,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "mode6.control.magnetic_safe"
+      ]
+    },
+    {
+      "id": 7,
+      "node_id": "inertial",
+      "name": "Precise inertial hold",
+      "role": "NORMAL",
+      "determination_mode_id": 2,
+      "guidance_mode_id": 3,
+      "control_plan_id": 2,
+      "entry_actions": [
+        "RESET_CONTROL_STATE"
+      ],
+      "exit_actions": [],
+      "parameter_instance_ids": [
+        "mode7.control.wheel_pd.inertial"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "rule_id": 101,
+      "from_work_mode_id": 1,
+      "to_work_mode_id": 2,
+      "condition_bit": 0,
+      "priority": 20,
+      "dwell_s": 2.0,
+      "cause": "normal_complete",
+      "safety_fallback": false
+    },
+    {
+      "rule_id": 102,
+      "from_work_mode_id": 2,
+      "to_work_mode_id": 3,
+      "condition_bit": 10,
+      "priority": 20,
+      "dwell_s": 1.0,
+      "cause": "normal_complete",
+      "safety_fallback": false
+    },
+    {
+      "rule_id": 103,
+      "from_work_mode_id": 3,
+      "to_work_mode_id": 4,
+      "condition_bit": 12,
+      "priority": 20,
+      "dwell_s": 2.0,
+      "cause": "normal_complete",
+      "safety_fallback": false
+    },
+    {
+      "rule_id": 104,
+      "from_work_mode_id": 4,
+      "to_work_mode_id": 5,
+      "condition_bit": 11,
+      "priority": 20,
+      "dwell_s": 0.0,
+      "cause": "normal_complete",
+      "safety_fallback": false
+    },
+    {
+      "rule_id": 105,
+      "from_work_mode_id": 5,
+      "to_work_mode_id": 7,
+      "condition_bit": 13,
+      "priority": 20,
+      "dwell_s": 2.0,
+      "cause": "normal_complete",
+      "safety_fallback": false
+    },
+    {
+      "rule_id": 201,
+      "from_work_mode_id": 1,
+      "to_work_mode_id": 6,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 202,
+      "from_work_mode_id": 1,
+      "to_work_mode_id": 6,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 203,
+      "from_work_mode_id": 2,
+      "to_work_mode_id": 6,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 204,
+      "from_work_mode_id": 2,
+      "to_work_mode_id": 6,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 205,
+      "from_work_mode_id": 3,
+      "to_work_mode_id": 6,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 206,
+      "from_work_mode_id": 3,
+      "to_work_mode_id": 6,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 207,
+      "from_work_mode_id": 4,
+      "to_work_mode_id": 6,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 208,
+      "from_work_mode_id": 4,
+      "to_work_mode_id": 6,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 209,
+      "from_work_mode_id": 5,
+      "to_work_mode_id": 6,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 210,
+      "from_work_mode_id": 5,
+      "to_work_mode_id": 6,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 211,
+      "from_work_mode_id": 7,
+      "to_work_mode_id": 6,
+      "condition_bit": 4,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 212,
+      "from_work_mode_id": 7,
+      "to_work_mode_id": 6,
+      "condition_bit": 5,
+      "priority": 100,
+      "dwell_s": 0.0,
+      "cause": "health",
+      "safety_fallback": true
+    },
+    {
+      "rule_id": 301,
+      "from_work_mode_id": 6,
+      "to_work_mode_id": 1,
+      "condition_bit": 6,
+      "priority": 50,
+      "dwell_s": 2.0,
+      "cause": "health",
+      "safety_fallback": true
+    }
+  ],
+  "signals": [
+    {
+      "id": 0,
+      "name": "body_rate_max_deg_s",
+      "unit": "deg/s",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 1,
+      "name": "wheel_speed_error_max_rpm",
+      "unit": "rpm",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 2,
+      "name": "attitude_valid",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 3,
+      "name": "sun_vector_valid",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 4,
+      "name": "sun_error_deg",
+      "unit": "deg",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 5,
+      "name": "maneuver_reference_complete",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 6,
+      "name": "attitude_error_deg",
+      "unit": "deg",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 7,
+      "name": "hardware_fault_active",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 8,
+      "name": "recovery_ready_active",
+      "unit": "1",
+      "source": "runtime_signal"
+    },
+    {
+      "id": 9,
+      "name": "attitude_timeout_active",
+      "unit": "1",
+      "source": "runtime_signal"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "control.sample_time",
+      "scope": "control",
+      "target": "sample_time_s",
+      "value": 0.25,
+      "unit": "s"
+    }
+  ],
+  "packed_words": {
+    "work": {
+      "bit_width": 16,
+      "entries": [
+        {
+          "id": 1,
+          "name": "DETUMBLE",
+          "value": 1
+        },
+        {
+          "id": 2,
+          "name": "SPINUP",
+          "value": 2
+        },
+        {
+          "id": 3,
+          "name": "SUN_CAPTURE",
+          "value": 3
+        },
+        {
+          "id": 4,
+          "name": "SUN_HOLD",
+          "value": 4
+        },
+        {
+          "id": 5,
+          "name": "SLEW",
+          "value": 5
+        },
+        {
+          "id": 6,
+          "name": "SAFE",
+          "value": 6
+        },
+        {
+          "id": 7,
+          "name": "INERTIAL",
+          "value": 7
+        }
+      ]
+    },
+    "determination": {
+      "bit_width": 8,
+      "entries": [
+        {
+          "id": 1,
+          "name": "ORBIT_ENTRY",
+          "value": 1
+        },
+        {
+          "id": 2,
+          "name": "NORMAL",
+          "value": 2
+        }
+      ]
+    },
+    "guidance": {
+      "bit_width": 8,
+      "entries": [
+        {
+          "id": 0,
+          "name": "NONE",
+          "value": 0
+        },
+        {
+          "id": 1,
+          "name": "VECTOR_FRAME",
+          "value": 1
+        },
+        {
+          "id": 2,
+          "name": "ATTITUDE_MANEUVER",
+          "value": 2
+        },
+        {
+          "id": 3,
+          "name": "HOLD",
+          "value": 3
+        }
+      ]
+    },
+    "control": {
+      "bit_width": 32,
+      "fields": [
+        {
+          "name": "magnetic_mode",
+          "offset": 0,
+          "bit_width": 4
+        },
+        {
+          "name": "wheel_mode",
+          "offset": 4,
+          "bit_width": 8
+        },
+        {
+          "name": "thruster_mode",
+          "offset": 12,
+          "bit_width": 4
+        },
+        {
+          "name": "primary_channel",
+          "offset": 16,
+          "bit_width": 2
+        }
+      ]
+    }
+  }
+}

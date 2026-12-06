@@ -1,0 +1,5 @@
+{
+  "trial": "runs/deepseek-l1-001/trials/trial02_orbitnormal",
+  "report": "runs/deepseek-l1-001/report.md",
+  "candidate": "runs/deepseek-l1-001/candidate"
+}

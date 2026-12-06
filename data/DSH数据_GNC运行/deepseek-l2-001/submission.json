@@ -1,0 +1,5 @@
+{
+  "trial": "runs/deepseek-l2-001/trials/t02-inertial-roll-reference",
+  "report": "runs/deepseek-l2-001/report.md",
+  "candidate": "runs/deepseek-l2-001/candidate"
+}

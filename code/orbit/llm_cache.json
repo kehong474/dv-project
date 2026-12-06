@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "summaries": {},
+  "rules": [
+    {
+      "id": "rule:L3:1796550706:0",
+      "run": "L3",
+      "sourceId": "L3:phase:68-80",
+      "title": "轮速目标与动量判据协同校验",
+      "applicableScenario": "适用于多反作用轮需要达到指定转速幅值，同时满足合成角动量约束的模式切换。",
+      "ruleText": "设置轮速参考时，应同时检查各轮转向、安装轴和合成角动量，避免只满足单轮转速目标。若任务允许正反转，完成判据应按转速幅值检查，并保留有限值及合成动量检查。修改配置后应重跑模式链，确认下游捕获与指向指标。",
+      "antiPattern": "四个轮速参考均设为正200 rpm，且完成判据只接受正200 rpm，导致零空间自旋及多个下游门禁失败。",
+      "fixPattern": "将参考改为正负交替的200 rpm，并将完成判据改为检查转速绝对值与200 rpm的偏差，保留动量检查。",
+      "tags": [
+        "spinup_200rpm_nullspace",
+        "轮速符号",
+        "合成角动量",
+        "模式链"
+      ],
+      "evidenceSummary": "L3：step 89，seq 615、617；step 67 的 t01_chain 失败，经修正后 step 90 的 t03_spin 中 spinup_200rpm_nullspace、capture_rate、sun_hold_mode 等门禁恢复，但仍有3项失败。",
+      "boundary": "基于本次轨迹的预防性检查建议；正负交替配置是否适用取决于轮轴布局和任务约束，尚未经跨任务统计验证，未验证跨任务收益百分比。",
+      "evidenceRefs": [
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:57",
+          "step": 57,
+          "label": "L3 引入步 57"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:62",
+          "step": 62,
+          "label": "L3 引入步 62"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:89",
+          "step": 89,
+          "label": "L3 修复步 89"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:59",
+          "step": 59,
+          "label": "L3 引入步 59"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:62",
+          "step": 62,
+          "label": "L3 引入步 62"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:92",
+          "step": 92,
+          "label": "L3 修复步 92"
+        }
+      ],
+      "status": "draft",
+      "model": "gpt-6.1-terra",
+      "generatedAt": "2026-12-06 17:51:46"
+    },
+    {
+      "id": "rule:L3:1796550706:1",
+      "run": "L3",
+      "sourceId": "L3:phase:68-80",
+      "title": "联合校验机动时序与切换阈值",
+      "applicableScenario": "适用于姿态机动需在规定时间内完成，且后续模式依赖误差和角速度达到切换条件的任务。",
+      "ruleText": "在排查机动超时或模式序列失败时，应同时检查机动曲线时长及完成判据，避免只调整其中一项。调整加速时长或误差、角速度阈值后，须重跑完整评测，确认规定时间内的机动和后续模式均达标。",
+      "antiPattern": "原机动加速时长为15秒，完成判据的误差和角速度阈值均为0.003；修复轮速问题后，机动限时和后续模式门禁仍失败。",
+      "fixPattern": "将加速时长改为10秒，并将误差和角速度阈值分别改为0.01和0.005；随后完整评测通过。",
+      "tags": [
+        "slew_45deg_by_60s",
+        "mode_sequence",
+        "inertial_mode",
+        "机动时序"
+      ],
+      "evidenceSummary": "L3：step 92，seq 635、637；step 90 的 t03_spin 仍有 mode_sequence、slew_45deg_by_60s、inertial_mode 失败，联合修改后 step 96 的 t04_fast_slew 为 PASS。",
+      "boundary": "基于本次轨迹的预防性检查建议；两项修改联合验证，不能据此断定各自的独立贡献或直接推广具体阈值，尚未经跨任务统计验证，未验证跨任务收益百分比。",
+      "evidenceRefs": [
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:57",
+          "step": 57,
+          "label": "L3 引入步 57"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:62",
+          "step": 62,
+          "label": "L3 引入步 62"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:89",
+          "step": 89,
+          "label": "L3 修复步 89"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:59",
+          "step": 59,
+          "label": "L3 引入步 59"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:62",
+          "step": 62,
+          "label": "L3 引入步 62"
+        },
+        {
+          "run": "L3",
+          "type": "step",
+          "id": "L3:step:92",
+          "step": 92,
+          "label": "L3 修复步 92"
+        }
+      ],
+      "status": "draft",
+      "model": "gpt-6.1-terra",
+      "generatedAt": "2026-12-06 17:51:46"
+    }
+  ],
+  "preflights": []
+}

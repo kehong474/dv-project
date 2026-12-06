@@ -1,0 +1,14 @@
+Reached CmdScript EOF at Time = 0.000000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is   0% Complete at Time =        0.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  10% Complete at Time =      120.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  20% Complete at Time =      240.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  30% Complete at Time =      360.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  40% Complete at Time =      480.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  50% Complete at Time =      600.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  60% Complete at Time =      720.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  70% Complete at Time =      840.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  80% Complete at Time =      960.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is  90% Complete at Time =     1080.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial02_orbitnormal/InOut/ is 100% Complete at Time =     1200.000
+     Total Run Time =      8.35 sec
+     Sim Speed =   143.71 x Real

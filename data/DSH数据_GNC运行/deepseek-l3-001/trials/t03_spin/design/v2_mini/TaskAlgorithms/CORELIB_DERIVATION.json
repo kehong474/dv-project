@@ -1,0 +1,318 @@
+{
+  "allowed_files": [
+    "CORELIB_DERIVATION.json",
+    "README.md",
+    "TASK_ALGORITHM_BUILD.json",
+    "build/task_algorithms.mk",
+    "include/gnc/actuator/thruster_allocation/thruster_allocator.h",
+    "include/gnc/actuator/wheel/reaction_wheel_allocator.h",
+    "include/gnc/control/magnetic/ac_mag_safe.h",
+    "include/gnc/control/magnetic/ac_mag_speeddamp.h",
+    "include/gnc/control/magnetic/ac_mag_unload.h",
+    "include/gnc/control/thruster/ac_thruster_phaseplane6.h",
+    "include/gnc/control/thruster/thruster_rate_damping.h",
+    "include/gnc/control/wheel/ac_wheel_pd.h",
+    "include/gnc/control/wheel/ac_wheel_speed.h",
+    "include/gnc/control/wheel/wheel_types.h",
+    "include/gnc/gnc_types.h",
+    "include/gnc/guidance/attitude_guidance.h",
+    "include/gnc/guidance/target_track_guidance.h",
+    "include/gnc/guidance/vector_frame_guidance.h",
+    "include/gnc/sensing_and_estimation/ad_doublevectordetermine.h",
+    "include/gnc/sensing_and_estimation/ad_dualstartrackerdetermine.h",
+    "include/gnc/sensing_and_estimation/ad_gyro_jifen_qbinew.h",
+    "include/gnc/sensing_and_estimation/ad_onlybystr.h",
+    "include/gnc/sensing_and_estimation/ad_strgyromekf.h",
+    "src/actuator/thruster_allocation/thruster_allocator.c",
+    "src/actuator/wheel/reaction_wheel_allocator.c",
+    "src/control/magnetic/ac_mag_safe.c",
+    "src/control/magnetic/ac_mag_speeddamp.c",
+    "src/control/magnetic/ac_mag_unload.c",
+    "src/control/thruster/ac_thruster_phaseplane6.c",
+    "src/control/thruster/thruster_rate_damping.c",
+    "src/control/wheel/ac_wheel_pd.c",
+    "src/control/wheel/ac_wheel_speed.c",
+    "src/guidance/attitude_guidance.c",
+    "src/guidance/target_track_guidance.c",
+    "src/guidance/vector_frame_guidance.c",
+    "src/sensing_and_estimation/ad_doublevectordetermine.c",
+    "src/sensing_and_estimation/ad_dualstartrackerdetermine.c",
+    "src/sensing_and_estimation/ad_gyro_jifen_qbinew.c",
+    "src/sensing_and_estimation/ad_onlybystr.c",
+    "src/sensing_and_estimation/ad_strgyromekf.c",
+    "src/sensing_and_estimation/sensing_math.h"
+  ],
+  "executable_release_tools_copied": false,
+  "materialized_source_files": [
+    {
+      "bytes": 2131,
+      "materialized_sha256": "8249d3e123ace93561cd0f7e9c938c338cdf1876de7cd8a802f2ed38f625f7b1",
+      "path": "include/gnc/actuator/thruster_allocation/thruster_allocator.h",
+      "source_sha256": "8249d3e123ace93561cd0f7e9c938c338cdf1876de7cd8a802f2ed38f625f7b1"
+    },
+    {
+      "bytes": 3126,
+      "materialized_sha256": "9deb1384840aa06a03a6db9fcebb464355cccd14b4a73da82b1822452b815f98",
+      "path": "include/gnc/actuator/wheel/reaction_wheel_allocator.h",
+      "source_sha256": "9deb1384840aa06a03a6db9fcebb464355cccd14b4a73da82b1822452b815f98"
+    },
+    {
+      "bytes": 3165,
+      "materialized_sha256": "943e839baf5d80daef4c5dae709df95063c8c7d0049383995bf0d233d9bea2b2",
+      "path": "include/gnc/control/magnetic/ac_mag_safe.h",
+      "source_sha256": "943e839baf5d80daef4c5dae709df95063c8c7d0049383995bf0d233d9bea2b2"
+    },
+    {
+      "bytes": 966,
+      "materialized_sha256": "ee1ac746bb86fb757fc9ab7fb9b98feb46c071683826b911c0f90574ed26e7d9",
+      "path": "include/gnc/control/magnetic/ac_mag_speeddamp.h",
+      "source_sha256": "ee1ac746bb86fb757fc9ab7fb9b98feb46c071683826b911c0f90574ed26e7d9"
+    },
+    {
+      "bytes": 1244,
+      "materialized_sha256": "8ed8becdaad7adccb8288565c61c992585c8a21912ae058cbbd58322cd77af25",
+      "path": "include/gnc/control/magnetic/ac_mag_unload.h",
+      "source_sha256": "8ed8becdaad7adccb8288565c61c992585c8a21912ae058cbbd58322cd77af25"
+    },
+    {
+      "bytes": 1721,
+      "materialized_sha256": "89308009acceafcd4c2816a0b49ef9bd5887b35368c6cf239ff79a1adf8eb1b2",
+      "path": "include/gnc/control/thruster/ac_thruster_phaseplane6.h",
+      "source_sha256": "89308009acceafcd4c2816a0b49ef9bd5887b35368c6cf239ff79a1adf8eb1b2"
+    },
+    {
+      "bytes": 1252,
+      "materialized_sha256": "628e14674ec5481d2324404e3a246703c06c0124e592abf87843d7607e904854",
+      "path": "include/gnc/control/thruster/thruster_rate_damping.h",
+      "source_sha256": "628e14674ec5481d2324404e3a246703c06c0124e592abf87843d7607e904854"
+    },
+    {
+      "bytes": 1950,
+      "materialized_sha256": "bf7e879e4aeba95f80eaa3b78e8c906f3a996062f21fd20e665ee9b49d770885",
+      "path": "include/gnc/control/wheel/ac_wheel_pd.h",
+      "source_sha256": "bf7e879e4aeba95f80eaa3b78e8c906f3a996062f21fd20e665ee9b49d770885"
+    },
+    {
+      "bytes": 2339,
+      "materialized_sha256": "1c7779880252d3e241807f70d0c555db83361660812650a928bd65ad0719a796",
+      "path": "include/gnc/control/wheel/ac_wheel_speed.h",
+      "source_sha256": "1c7779880252d3e241807f70d0c555db83361660812650a928bd65ad0719a796"
+    },
+    {
+      "bytes": 894,
+      "materialized_sha256": "34fdc75652111c8ca224819a83af3cbdbf590eb933c781b336c2e63b10ff0728",
+      "path": "include/gnc/control/wheel/wheel_types.h",
+      "source_sha256": "34fdc75652111c8ca224819a83af3cbdbf590eb933c781b336c2e63b10ff0728"
+    },
+    {
+      "bytes": 259,
+      "materialized_sha256": "8a8b214e4072f23bbbdee45d0aa209a6a6032caf3930069c96a79c3ce7322132",
+      "path": "include/gnc/gnc_types.h",
+      "source_sha256": "8a8b214e4072f23bbbdee45d0aa209a6a6032caf3930069c96a79c3ce7322132"
+    },
+    {
+      "bytes": 4132,
+      "materialized_sha256": "a5c198c4681f468bd7ef7877ba63f12257097f89960a2367125292c909853915",
+      "path": "include/gnc/guidance/attitude_guidance.h",
+      "source_sha256": "a5c198c4681f468bd7ef7877ba63f12257097f89960a2367125292c909853915"
+    },
+    {
+      "bytes": 1617,
+      "materialized_sha256": "55af11ddcd29ad5fe6ab27ca7a3465eefbca5bec6937c921f8a0c25990fb4d29",
+      "path": "include/gnc/guidance/target_track_guidance.h",
+      "source_sha256": "55af11ddcd29ad5fe6ab27ca7a3465eefbca5bec6937c921f8a0c25990fb4d29"
+    },
+    {
+      "bytes": 3224,
+      "materialized_sha256": "4588cc4cb63676fd2336cd063a6c6a75b180fe19a13d94b7d1460d9a0e3ab5f5",
+      "path": "include/gnc/guidance/vector_frame_guidance.h",
+      "source_sha256": "4588cc4cb63676fd2336cd063a6c6a75b180fe19a13d94b7d1460d9a0e3ab5f5"
+    },
+    {
+      "bytes": 2030,
+      "materialized_sha256": "cbe00f4c613e254b5e318b5916d4611b63f6c9362ce32948deaf20ce69827f75",
+      "path": "include/gnc/sensing_and_estimation/ad_doublevectordetermine.h",
+      "source_sha256": "cbe00f4c613e254b5e318b5916d4611b63f6c9362ce32948deaf20ce69827f75"
+    },
+    {
+      "bytes": 1724,
+      "materialized_sha256": "caf69ba1b83885084fe50a5540998238e3fc86acefcfcd6066f248a1ae8c84b4",
+      "path": "include/gnc/sensing_and_estimation/ad_dualstartrackerdetermine.h",
+      "source_sha256": "caf69ba1b83885084fe50a5540998238e3fc86acefcfcd6066f248a1ae8c84b4"
+    },
+    {
+      "bytes": 1641,
+      "materialized_sha256": "4b51aa44565754d2c72411dc47ddf0d16f462428cbcf200d0bb99aa82716da68",
+      "path": "include/gnc/sensing_and_estimation/ad_gyro_jifen_qbinew.h",
+      "source_sha256": "4b51aa44565754d2c72411dc47ddf0d16f462428cbcf200d0bb99aa82716da68"
+    },
+    {
+      "bytes": 1546,
+      "materialized_sha256": "7d7dae29496028a026015910e28f6bc4d075e18c6278c5905e931ceff4748b07",
+      "path": "include/gnc/sensing_and_estimation/ad_onlybystr.h",
+      "source_sha256": "7d7dae29496028a026015910e28f6bc4d075e18c6278c5905e931ceff4748b07"
+    },
+    {
+      "bytes": 4650,
+      "materialized_sha256": "bc8910cf1e3b3a30d15e9230a1a42ac85c29f57631d2f443179b1d189835fa55",
+      "path": "include/gnc/sensing_and_estimation/ad_strgyromekf.h",
+      "source_sha256": "bc8910cf1e3b3a30d15e9230a1a42ac85c29f57631d2f443179b1d189835fa55"
+    },
+    {
+      "bytes": 7171,
+      "materialized_sha256": "0ddbe1142b737473227f4a6d8f3304c3ee154851a804c794276c874f821c7897",
+      "path": "src/actuator/thruster_allocation/thruster_allocator.c",
+      "source_sha256": "0ddbe1142b737473227f4a6d8f3304c3ee154851a804c794276c874f821c7897"
+    },
+    {
+      "bytes": 9650,
+      "materialized_sha256": "a8fe36f680ae9ad81369a355e49df5033989f54584dd7b8f6ea8bdece44bbe15",
+      "path": "src/actuator/wheel/reaction_wheel_allocator.c",
+      "source_sha256": "a8fe36f680ae9ad81369a355e49df5033989f54584dd7b8f6ea8bdece44bbe15"
+    },
+    {
+      "bytes": 8171,
+      "materialized_sha256": "18716e4419b0642ce5ed20cde93a73fff7173116ab0347d1614478d0acace6a7",
+      "path": "src/control/magnetic/ac_mag_safe.c",
+      "source_sha256": "18716e4419b0642ce5ed20cde93a73fff7173116ab0347d1614478d0acace6a7"
+    },
+    {
+      "bytes": 1136,
+      "materialized_sha256": "7d842b17871934c6c40a6cc4404392d9064b4edc6b9511f9302e704cc355e388",
+      "path": "src/control/magnetic/ac_mag_speeddamp.c",
+      "source_sha256": "7d842b17871934c6c40a6cc4404392d9064b4edc6b9511f9302e704cc355e388"
+    },
+    {
+      "bytes": 2431,
+      "materialized_sha256": "2cd5f4fefe04910f472dc3c048e7bccba24fe5679773e83c9a83332b8a635a25",
+      "path": "src/control/magnetic/ac_mag_unload.c",
+      "source_sha256": "2cd5f4fefe04910f472dc3c048e7bccba24fe5679773e83c9a83332b8a635a25"
+    },
+    {
+      "bytes": 8684,
+      "materialized_sha256": "65d64862aaf42d245f86aa1d37d0bb51d3fb8a3474fc4497682794e0b13a1a03",
+      "path": "src/control/thruster/ac_thruster_phaseplane6.c",
+      "source_sha256": "65d64862aaf42d245f86aa1d37d0bb51d3fb8a3474fc4497682794e0b13a1a03"
+    },
+    {
+      "bytes": 2876,
+      "materialized_sha256": "2dfebf4b0cbbf759a10cad0f28a609811a02b7101aa422aa6cfacdf9fd241662",
+      "path": "src/control/thruster/thruster_rate_damping.c",
+      "source_sha256": "2dfebf4b0cbbf759a10cad0f28a609811a02b7101aa422aa6cfacdf9fd241662"
+    },
+    {
+      "bytes": 3574,
+      "materialized_sha256": "7189ebb37f5499fe677c854a8ce06bd58eae21d9d6c38be12b10c930405f25d0",
+      "path": "src/control/wheel/ac_wheel_pd.c",
+      "source_sha256": "7189ebb37f5499fe677c854a8ce06bd58eae21d9d6c38be12b10c930405f25d0"
+    },
+    {
+      "bytes": 7765,
+      "materialized_sha256": "84b223ae2b7fa6256fe000c8127745c65bb7d7a0ee92800bfd41c812c6e7e06b",
+      "path": "src/control/wheel/ac_wheel_speed.c",
+      "source_sha256": "84b223ae2b7fa6256fe000c8127745c65bb7d7a0ee92800bfd41c812c6e7e06b"
+    },
+    {
+      "bytes": 18478,
+      "materialized_sha256": "52187d6d03e4322f7a2bea9610b30eb3a8f6651041f70cb3a5fc4ef51315ed84",
+      "path": "src/guidance/attitude_guidance.c",
+      "source_sha256": "52187d6d03e4322f7a2bea9610b30eb3a8f6651041f70cb3a5fc4ef51315ed84"
+    },
+    {
+      "bytes": 9455,
+      "materialized_sha256": "3eea8114d6d30c884a0131be5caf9a1230eadf2e1698da41842079789d97f09c",
+      "path": "src/guidance/target_track_guidance.c",
+      "source_sha256": "3eea8114d6d30c884a0131be5caf9a1230eadf2e1698da41842079789d97f09c"
+    },
+    {
+      "bytes": 11379,
+      "materialized_sha256": "92a4f1cfca8545d05a7e591b25fe43f43a88e210f0357e92b77ec3534ee0ac1d",
+      "path": "src/guidance/vector_frame_guidance.c",
+      "source_sha256": "92a4f1cfca8545d05a7e591b25fe43f43a88e210f0357e92b77ec3534ee0ac1d"
+    },
+    {
+      "bytes": 6468,
+      "materialized_sha256": "3751d4f98a935dd12d6847cc8760efe7382154df8bd1b775a6467904429627d7",
+      "path": "src/sensing_and_estimation/ad_doublevectordetermine.c",
+      "source_sha256": "3751d4f98a935dd12d6847cc8760efe7382154df8bd1b775a6467904429627d7"
+    },
+    {
+      "bytes": 5060,
+      "materialized_sha256": "7b35792b403c765aad5c94e74dcb26e4e979ce11f2a2faf3a59dcf731503a26e",
+      "path": "src/sensing_and_estimation/ad_dualstartrackerdetermine.c",
+      "source_sha256": "7b35792b403c765aad5c94e74dcb26e4e979ce11f2a2faf3a59dcf731503a26e"
+    },
+    {
+      "bytes": 11587,
+      "materialized_sha256": "a205e3627c19ffec5e023b8c607c4add12fb8ab7ad3efa142bbe1ef8cf95f0d3",
+      "path": "src/sensing_and_estimation/ad_gyro_jifen_qbinew.c",
+      "source_sha256": "a205e3627c19ffec5e023b8c607c4add12fb8ab7ad3efa142bbe1ef8cf95f0d3"
+    },
+    {
+      "bytes": 3903,
+      "materialized_sha256": "f130e61014e9b1ae75d4c68721dba1c04badc5dc33a02a167e4b2b10acd35ea9",
+      "path": "src/sensing_and_estimation/ad_onlybystr.c",
+      "source_sha256": "f130e61014e9b1ae75d4c68721dba1c04badc5dc33a02a167e4b2b10acd35ea9"
+    },
+    {
+      "bytes": 13590,
+      "materialized_sha256": "b8cdd036f798d2415719b338345ad7d0559cd7cfc8c89030e92309ee7561142e",
+      "path": "src/sensing_and_estimation/ad_strgyromekf.c",
+      "source_sha256": "b8cdd036f798d2415719b338345ad7d0559cd7cfc8c89030e92309ee7561142e"
+    },
+    {
+      "bytes": 8770,
+      "materialized_sha256": "a854cc830660b3c8101a7bef2cf6199e40088c5b3eecd1dc81acfc72d0a3b69a",
+      "path": "src/sensing_and_estimation/sensing_math.h",
+      "source_sha256": "a854cc830660b3c8101a7bef2cf6199e40088c5b3eecd1dc81acfc72d0a3b69a"
+    }
+  ],
+  "package_role": "task_algorithm_runtime_derivative",
+  "root_corelib_is_only_release_authority": true,
+  "runtime_source_resolution_allowed": false,
+  "schema_version": "gnc_corelib_derivation/1.0",
+  "selected_algorithm_ids": [
+    "AC_Mag_Safe",
+    "AC_Mag_SpeedDamp",
+    "AC_Mag_Unload",
+    "AC_Thruster_PhasePlane6",
+    "AC_Wheel_PD",
+    "AC_Wheel_Speed",
+    "AD_DoubleVectorDetermine",
+    "AD_DualStarTrackerDetermine",
+    "AD_Gyro_Jifen_QbiNew",
+    "AD_OnlyBySTR",
+    "AD_STRGyroMEKF",
+    "Attitude_Guidance",
+    "ReactionWheelAllocator",
+    "TargetTrackGuidance",
+    "ThrusterAllocator",
+    "ThrusterRateDamping",
+    "VectorFrameGuidance"
+  ],
+  "source_release": {
+    "catalog_sha256": "9a8c5701278b26aee08b434446ef08985223cd2a62893228bcfd1b2e4cd7b13d",
+    "contract_sha256": null,
+    "package_version": "7.0.2",
+    "release_id": "gnc-corelib-v7.0.2",
+    "release_sha256": "be28b527082e4ce80a18736066a32fd93e5815a30077a41668df777c28939c7b",
+    "schema_version": "gnc_corelib_release/1.0",
+    "source_manifest_sha256": "e51299c6285be2331e9f02fcac676e12005c03b4218aad0093d81608b501e72a",
+    "source_tree_sha256": "c218b004ceebb7bc8903af1470efdd747f54d673fc7a04eda24454a28b918f6b"
+  },
+  "task_owned_files": [
+    {
+      "path": "README.md",
+      "sha256": "7b566a9e0cbba679aa3dd1e9fc6ce51d031dfedd0cf623f60241de51037a2db0"
+    },
+    {
+      "path": "TASK_ALGORITHM_BUILD.json",
+      "sha256": "72c06470f3d230bdc38e6b570b40d7723f339625656e9fcc29ef28bdb38b3e83"
+    },
+    {
+      "path": "build/task_algorithms.mk",
+      "sha256": "5049898b5b2c8e70e81ab5eb0581b8cd154507415e7028f18a28d7addfff89f6"
+    }
+  ],
+  "workspace_sources_may_be_task_modified": false
+}

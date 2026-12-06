@@ -1,0 +1,304 @@
+{
+  "baseline_profile": "canonical_corelib",
+  "build": {
+    "derivation_manifest": "TaskAlgorithms/CORELIB_DERIVATION.json",
+    "include_dirs": [
+      "include"
+    ],
+    "make_fragment": "TaskAlgorithms/build/task_algorithms.mk",
+    "manifest": "TaskAlgorithms/TASK_ALGORITHM_BUILD.json",
+    "task_algorithm_directory": "TaskAlgorithms"
+  },
+  "corelib_root_hint": "GNC_Corelib",
+  "dependency_closure": {
+    "AC_Mag_Safe": [],
+    "AC_Mag_SpeedDamp": [],
+    "AC_Mag_Unload": [],
+    "AC_Thruster_PhasePlane6": [],
+    "AC_Wheel_PD": [],
+    "AC_Wheel_Speed": [],
+    "AD_DoubleVectorDetermine": [],
+    "AD_DualStarTrackerDetermine": [],
+    "AD_Gyro_Jifen_QbiNew": [],
+    "AD_OnlyBySTR": [],
+    "AD_STRGyroMEKF": [],
+    "Attitude_Guidance": [],
+    "ReactionWheelAllocator": [],
+    "TargetTrackGuidance": [],
+    "ThrusterAllocator": [],
+    "ThrusterRateDamping": [],
+    "VectorFrameGuidance": []
+  },
+  "schema_version": "ac_task_algorithm_selection/1.0",
+  "selected_algorithms": [
+    {
+      "enabled": true,
+      "header": "include/gnc/control/magnetic/ac_mag_safe.h",
+      "id": "AC_Mag_Safe",
+      "init_symbol": "gnc_ac_mag_safe_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/magnetic/ac_mag_safe.c",
+      "source_sha256": "18716e4419b0642ce5ed20cde93a73fff7173116ab0347d1614478d0acace6a7",
+      "stage": "control",
+      "step_symbol": "gnc_ac_mag_safe_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/control/magnetic/ac_mag_speeddamp.h",
+      "id": "AC_Mag_SpeedDamp",
+      "init_symbol": null,
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/magnetic/ac_mag_speeddamp.c",
+      "source_sha256": "7d842b17871934c6c40a6cc4404392d9064b4edc6b9511f9302e704cc355e388",
+      "stage": "control",
+      "step_symbol": "gnc_ac_mag_speeddamp_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/control/magnetic/ac_mag_unload.h",
+      "id": "AC_Mag_Unload",
+      "init_symbol": null,
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/magnetic/ac_mag_unload.c",
+      "source_sha256": "2cd5f4fefe04910f472dc3c048e7bccba24fe5679773e83c9a83332b8a635a25",
+      "stage": "control",
+      "step_symbol": "gnc_ac_mag_unload_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/control/thruster/ac_thruster_phaseplane6.h",
+      "id": "AC_Thruster_PhasePlane6",
+      "init_symbol": "gnc_ac_thruster_phaseplane6_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/thruster/ac_thruster_phaseplane6.c",
+      "source_sha256": "65d64862aaf42d245f86aa1d37d0bb51d3fb8a3474fc4497682794e0b13a1a03",
+      "stage": "control",
+      "step_symbol": "gnc_ac_thruster_phaseplane6_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/control/wheel/ac_wheel_pd.h",
+      "id": "AC_Wheel_PD",
+      "init_symbol": "gnc_ac_wheel_pd_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/wheel/ac_wheel_pd.c",
+      "source_sha256": "7189ebb37f5499fe677c854a8ce06bd58eae21d9d6c38be12b10c930405f25d0",
+      "stage": "control",
+      "step_symbol": "gnc_ac_wheel_pd_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/control/wheel/ac_wheel_speed.h",
+      "id": "AC_Wheel_Speed",
+      "init_symbol": "gnc_ac_wheel_speed_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/wheel/ac_wheel_speed.c",
+      "source_sha256": "84b223ae2b7fa6256fe000c8127745c65bb7d7a0ee92800bfd41c812c6e7e06b",
+      "stage": "control",
+      "step_symbol": "gnc_ac_wheel_speed_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/sensing_and_estimation/ad_doublevectordetermine.h",
+      "id": "AD_DoubleVectorDetermine",
+      "init_symbol": "gnc_ad_doublevectordetermine_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/sensing_and_estimation/ad_doublevectordetermine.c",
+      "source_sha256": "3751d4f98a935dd12d6847cc8760efe7382154df8bd1b775a6467904429627d7",
+      "stage": "determination",
+      "step_symbol": "gnc_ad_doublevectordetermine_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/sensing_and_estimation/ad_dualstartrackerdetermine.h",
+      "id": "AD_DualStarTrackerDetermine",
+      "init_symbol": "gnc_ad_dualstartrackerdetermine_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/sensing_and_estimation/ad_dualstartrackerdetermine.c",
+      "source_sha256": "7b35792b403c765aad5c94e74dcb26e4e979ce11f2a2faf3a59dcf731503a26e",
+      "stage": "determination",
+      "step_symbol": "gnc_ad_dualstartrackerdetermine_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/sensing_and_estimation/ad_gyro_jifen_qbinew.h",
+      "id": "AD_Gyro_Jifen_QbiNew",
+      "init_symbol": "gnc_ad_gyro_jifen_qbinew_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/sensing_and_estimation/ad_gyro_jifen_qbinew.c",
+      "source_sha256": "a205e3627c19ffec5e023b8c607c4add12fb8ab7ad3efa142bbe1ef8cf95f0d3",
+      "stage": "determination",
+      "step_symbol": "gnc_ad_gyro_jifen_qbinew_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/sensing_and_estimation/ad_onlybystr.h",
+      "id": "AD_OnlyBySTR",
+      "init_symbol": "gnc_ad_onlybystr_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/sensing_and_estimation/ad_onlybystr.c",
+      "source_sha256": "f130e61014e9b1ae75d4c68721dba1c04badc5dc33a02a167e4b2b10acd35ea9",
+      "stage": "determination",
+      "step_symbol": "gnc_ad_onlybystr_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/sensing_and_estimation/ad_strgyromekf.h",
+      "id": "AD_STRGyroMEKF",
+      "init_symbol": "gnc_ad_strgyromekf_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/sensing_and_estimation/ad_strgyromekf.c",
+      "source_sha256": "b8cdd036f798d2415719b338345ad7d0559cd7cfc8c89030e92309ee7561142e",
+      "stage": "determination",
+      "step_symbol": "gnc_ad_strgyromekf_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/guidance/attitude_guidance.h",
+      "id": "Attitude_Guidance",
+      "init_symbol": "gnc_attitude_guidance_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/guidance/attitude_guidance.c",
+      "source_sha256": "52187d6d03e4322f7a2bea9610b30eb3a8f6651041f70cb3a5fc4ef51315ed84",
+      "stage": "guidance",
+      "step_symbol": "gnc_attitude_guidance_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/actuator/wheel/reaction_wheel_allocator.h",
+      "id": "ReactionWheelAllocator",
+      "init_symbol": null,
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/actuator/wheel/reaction_wheel_allocator.c",
+      "source_sha256": "a8fe36f680ae9ad81369a355e49df5033989f54584dd7b8f6ea8bdece44bbe15",
+      "stage": "allocation",
+      "step_symbol": "gnc_reaction_wheel_allocator_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/guidance/target_track_guidance.h",
+      "id": "TargetTrackGuidance",
+      "init_symbol": "gnc_target_track_guidance_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/guidance/target_track_guidance.c",
+      "source_sha256": "3eea8114d6d30c884a0131be5caf9a1230eadf2e1698da41842079789d97f09c",
+      "stage": "guidance",
+      "step_symbol": "gnc_target_track_guidance_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/actuator/thruster_allocation/thruster_allocator.h",
+      "id": "ThrusterAllocator",
+      "init_symbol": null,
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/actuator/thruster_allocation/thruster_allocator.c",
+      "source_sha256": "0ddbe1142b737473227f4a6d8f3304c3ee154851a804c794276c874f821c7897",
+      "stage": "allocation",
+      "step_symbol": "gnc_thruster_allocator_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/control/thruster/thruster_rate_damping.h",
+      "id": "ThrusterRateDamping",
+      "init_symbol": "gnc_thruster_rate_damping_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/control/thruster/thruster_rate_damping.c",
+      "source_sha256": "2dfebf4b0cbbf759a10cad0f28a609811a02b7101aa422aa6cfacdf9fd241662",
+      "stage": "control",
+      "step_symbol": "gnc_thruster_rate_damping_step"
+    },
+    {
+      "enabled": true,
+      "header": "include/gnc/guidance/vector_frame_guidance.h",
+      "id": "VectorFrameGuidance",
+      "init_symbol": "gnc_vector_frame_guidance_init",
+      "inputs": [],
+      "outputs": [],
+      "required": true,
+      "source": "src/guidance/vector_frame_guidance.c",
+      "source_sha256": "92a4f1cfca8545d05a7e591b25fe43f43a88e210f0357e92b77ec3534ee0ac1d",
+      "stage": "guidance",
+      "step_symbol": "gnc_vector_frame_guidance_step"
+    }
+  ],
+  "source_release": {
+    "catalog_sha256": "9a8c5701278b26aee08b434446ef08985223cd2a62893228bcfd1b2e4cd7b13d",
+    "package_version": "7.0.2",
+    "release_id": "gnc-corelib-v7.0.2",
+    "release_sha256": "be28b527082e4ce80a18736066a32fd93e5815a30077a41668df777c28939c7b",
+    "schema_version": "gnc_corelib_release/1.0",
+    "source_tree_sha256": "c218b004ceebb7bc8903af1470efdd747f54d673fc7a04eda24454a28b918f6b"
+  },
+  "stage_ownership": [
+    {
+      "algorithms": [
+        "ReactionWheelAllocator",
+        "ThrusterAllocator"
+      ],
+      "stage": "allocation"
+    },
+    {
+      "algorithms": [
+        "AC_Mag_Safe",
+        "AC_Mag_SpeedDamp",
+        "AC_Mag_Unload",
+        "AC_Thruster_PhasePlane6",
+        "AC_Wheel_PD",
+        "AC_Wheel_Speed",
+        "ThrusterRateDamping"
+      ],
+      "stage": "control"
+    },
+    {
+      "algorithms": [
+        "AD_DoubleVectorDetermine",
+        "AD_DualStarTrackerDetermine",
+        "AD_Gyro_Jifen_QbiNew",
+        "AD_OnlyBySTR",
+        "AD_STRGyroMEKF"
+      ],
+      "stage": "determination"
+    },
+    {
+      "algorithms": [
+        "Attitude_Guidance",
+        "TargetTrackGuidance",
+        "VectorFrameGuidance"
+      ],
+      "stage": "guidance"
+    }
+  ],
+  "task_id": "42-adcs-mini"
+}

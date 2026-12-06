@@ -1,0 +1,78 @@
+{
+  "generated_from_runtime_plan_sha256": "1ebb8ea38aac51e91cb4ac3dde824662030d7f15eae5b78d5f3e05ec39f9255f",
+  "publishers": [
+    {
+      "artifact_id": "guidance_target_evidence",
+      "column_source": "declared",
+      "columns": [
+        "status"
+      ],
+      "producer": "guidance_target_independent_tests"
+    },
+    {
+      "artifact_id": "mode_events",
+      "column_source": "authoritative",
+      "columns": [
+        "TimeSec",
+        "Entered",
+        "EnteredModeId",
+        "RuleId",
+        "TransitionCause"
+      ],
+      "producer": "WriteModeEventTelemetry"
+    },
+    {
+      "artifact_id": "runtime_telemetry",
+      "column_source": "declared",
+      "columns": [
+        "ExpectedLvlhQbnS",
+        "ExpectedLvlhQbnX",
+        "ExpectedLvlhQbnY",
+        "ExpectedLvlhQbnZ",
+        "ExpectedQbnS",
+        "ExpectedQbnX",
+        "ExpectedQbnY",
+        "ExpectedQbnZ",
+        "ModeId",
+        "TimeSec",
+        "TruthQbnS",
+        "TruthQbnX",
+        "TruthQbnY",
+        "TruthQbnZ"
+      ],
+      "producer": "WriteQualificationTelemetry"
+    },
+    {
+      "artifact_id": "task_telemetry",
+      "column_source": "authoritative",
+      "columns": [
+        "Time",
+        "ModeId",
+        "body_rate_max_deg_s",
+        "wheel_speed_error_max_rpm",
+        "attitude_valid",
+        "sun_vector_valid",
+        "sun_error_deg",
+        "maneuver_reference_complete",
+        "attitude_error_deg",
+        "hardware_fault_active",
+        "recovery_ready_active",
+        "attitude_timeout_active",
+        "mode_elapsed_since_entry_s",
+        "payload_sun_angle_deg",
+        "command_target_payload_sun_angle_deg",
+        "slew_destination_inertial",
+        "slew_destination_lvlh",
+        "rate_valid",
+        "wheel_feedback_valid",
+        "y_plane_error_deg",
+        "wheel_momentum_max_nms",
+        "unload_active",
+        "maneuver_angle_deg",
+        "body_rate_error_max_deg_s"
+      ],
+      "producer": "WriteTaskTelemetry"
+    }
+  ],
+  "schema_version": "gnc_publisher_catalog/1.0"
+}

@@ -1,0 +1,124 @@
+{
+  "algorithm_ids": [
+    "AC_Mag_Safe",
+    "AC_Mag_SpeedDamp",
+    "AC_Mag_Unload",
+    "AC_Thruster_PhasePlane6",
+    "AC_Wheel_PD",
+    "AC_Wheel_Speed",
+    "AD_DoubleVectorDetermine",
+    "AD_DualStarTrackerDetermine",
+    "AD_Gyro_Jifen_QbiNew",
+    "AD_OnlyBySTR",
+    "AD_STRGyroMEKF",
+    "Attitude_Guidance",
+    "ReactionWheelAllocator",
+    "TargetTrackGuidance",
+    "ThrusterAllocator",
+    "ThrusterRateDamping",
+    "VectorFrameGuidance"
+  ],
+  "include_dirs": [
+    "include"
+  ],
+  "make_fragment": {
+    "path": "build/task_algorithms.mk",
+    "sha256": "5049898b5b2c8e70e81ab5eb0581b8cd154507415e7028f18a28d7addfff89f6"
+  },
+  "schema_version": "gnc_task_algorithm_build/1.0",
+  "source_release": {
+    "catalog_sha256": "9a8c5701278b26aee08b434446ef08985223cd2a62893228bcfd1b2e4cd7b13d",
+    "package_version": "7.0.2",
+    "release_id": "gnc-corelib-v7.0.2",
+    "release_sha256": "be28b527082e4ce80a18736066a32fd93e5815a30077a41668df777c28939c7b",
+    "schema_version": "gnc_corelib_release/1.0",
+    "source_tree_sha256": "c218b004ceebb7bc8903af1470efdd747f54d673fc7a04eda24454a28b918f6b"
+  },
+  "sources": [
+    {
+      "algorithm_id": "AC_Mag_Safe",
+      "path": "src/control/magnetic/ac_mag_safe.c",
+      "sha256": "18716e4419b0642ce5ed20cde93a73fff7173116ab0347d1614478d0acace6a7"
+    },
+    {
+      "algorithm_id": "AC_Mag_SpeedDamp",
+      "path": "src/control/magnetic/ac_mag_speeddamp.c",
+      "sha256": "7d842b17871934c6c40a6cc4404392d9064b4edc6b9511f9302e704cc355e388"
+    },
+    {
+      "algorithm_id": "AC_Mag_Unload",
+      "path": "src/control/magnetic/ac_mag_unload.c",
+      "sha256": "2cd5f4fefe04910f472dc3c048e7bccba24fe5679773e83c9a83332b8a635a25"
+    },
+    {
+      "algorithm_id": "AC_Thruster_PhasePlane6",
+      "path": "src/control/thruster/ac_thruster_phaseplane6.c",
+      "sha256": "65d64862aaf42d245f86aa1d37d0bb51d3fb8a3474fc4497682794e0b13a1a03"
+    },
+    {
+      "algorithm_id": "AC_Wheel_PD",
+      "path": "src/control/wheel/ac_wheel_pd.c",
+      "sha256": "7189ebb37f5499fe677c854a8ce06bd58eae21d9d6c38be12b10c930405f25d0"
+    },
+    {
+      "algorithm_id": "AC_Wheel_Speed",
+      "path": "src/control/wheel/ac_wheel_speed.c",
+      "sha256": "84b223ae2b7fa6256fe000c8127745c65bb7d7a0ee92800bfd41c812c6e7e06b"
+    },
+    {
+      "algorithm_id": "AD_DoubleVectorDetermine",
+      "path": "src/sensing_and_estimation/ad_doublevectordetermine.c",
+      "sha256": "3751d4f98a935dd12d6847cc8760efe7382154df8bd1b775a6467904429627d7"
+    },
+    {
+      "algorithm_id": "AD_DualStarTrackerDetermine",
+      "path": "src/sensing_and_estimation/ad_dualstartrackerdetermine.c",
+      "sha256": "7b35792b403c765aad5c94e74dcb26e4e979ce11f2a2faf3a59dcf731503a26e"
+    },
+    {
+      "algorithm_id": "AD_Gyro_Jifen_QbiNew",
+      "path": "src/sensing_and_estimation/ad_gyro_jifen_qbinew.c",
+      "sha256": "a205e3627c19ffec5e023b8c607c4add12fb8ab7ad3efa142bbe1ef8cf95f0d3"
+    },
+    {
+      "algorithm_id": "AD_OnlyBySTR",
+      "path": "src/sensing_and_estimation/ad_onlybystr.c",
+      "sha256": "f130e61014e9b1ae75d4c68721dba1c04badc5dc33a02a167e4b2b10acd35ea9"
+    },
+    {
+      "algorithm_id": "AD_STRGyroMEKF",
+      "path": "src/sensing_and_estimation/ad_strgyromekf.c",
+      "sha256": "b8cdd036f798d2415719b338345ad7d0559cd7cfc8c89030e92309ee7561142e"
+    },
+    {
+      "algorithm_id": "Attitude_Guidance",
+      "path": "src/guidance/attitude_guidance.c",
+      "sha256": "52187d6d03e4322f7a2bea9610b30eb3a8f6651041f70cb3a5fc4ef51315ed84"
+    },
+    {
+      "algorithm_id": "ReactionWheelAllocator",
+      "path": "src/actuator/wheel/reaction_wheel_allocator.c",
+      "sha256": "a8fe36f680ae9ad81369a355e49df5033989f54584dd7b8f6ea8bdece44bbe15"
+    },
+    {
+      "algorithm_id": "TargetTrackGuidance",
+      "path": "src/guidance/target_track_guidance.c",
+      "sha256": "3eea8114d6d30c884a0131be5caf9a1230eadf2e1698da41842079789d97f09c"
+    },
+    {
+      "algorithm_id": "ThrusterAllocator",
+      "path": "src/actuator/thruster_allocation/thruster_allocator.c",
+      "sha256": "0ddbe1142b737473227f4a6d8f3304c3ee154851a804c794276c874f821c7897"
+    },
+    {
+      "algorithm_id": "ThrusterRateDamping",
+      "path": "src/control/thruster/thruster_rate_damping.c",
+      "sha256": "2dfebf4b0cbbf759a10cad0f28a609811a02b7101aa422aa6cfacdf9fd241662"
+    },
+    {
+      "algorithm_id": "VectorFrameGuidance",
+      "path": "src/guidance/vector_frame_guidance.c",
+      "sha256": "92a4f1cfca8545d05a7e591b25fe43f43a88e210f0357e92b77ec3534ee0ac1d"
+    }
+  ]
+}

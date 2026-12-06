@@ -1,0 +1,113 @@
+{
+  "schema_version": "ac_algorithm_call_table/2.0",
+  "mission_id": "xx-l3-full-mission",
+  "determination_modes": [
+    {
+      "id": 1,
+      "name": "orbit_entry",
+      "provider": "AcDeterminationPolicy",
+      "algorithm_ids": [
+        "AD_DoubleVectorDetermine",
+        "AD_DualStarTrackerDetermine",
+        "AD_Gyro_Jifen_QbiNew"
+      ],
+      "inputs": ["gyro_rate", "magnetometer", "sun_sensor", "star_tracker"],
+      "outputs": ["q_bn", "w_bn", "attitude_valid"]
+    },
+    {
+      "id": 2,
+      "name": "normal",
+      "provider": "AcDeterminationPolicy",
+      "algorithm_ids": [
+        "AD_DualStarTrackerDetermine",
+        "AD_DoubleVectorDetermine",
+        "AD_Gyro_Jifen_QbiNew"
+      ],
+      "inputs": ["gyro_rate", "magnetometer", "sun_sensor", "star_tracker"],
+      "outputs": ["q_bn", "w_bn", "attitude_valid"]
+    }
+  ],
+  "guidance_modes": [
+    {
+      "id": 0,
+      "name": "none",
+      "algorithm_ids": [],
+      "inputs": [],
+      "outputs": ["reference_q_bn", "reference_rate_b_rad_s"]
+    },
+    {
+      "id": 1,
+      "name": "vector_frame",
+      "algorithm_ids": ["VectorFrameGuidance"],
+      "inputs": ["primary_vector_n", "secondary_vector_n", "q_bn"],
+      "outputs": ["reference_q_bn", "reference_rate_b_rad_s", "guidance_status"]
+    },
+    {
+      "id": 2,
+      "name": "attitude_maneuver",
+      "algorithm_ids": ["Attitude_Guidance"],
+      "inputs": ["q_bn", "target_q_bn", "replan_requested"],
+      "outputs": ["reference_q_bn", "reference_rate_b_rad_s", "maneuver_phase"]
+    },
+    {
+      "id": 3,
+      "name": "hold",
+      "algorithm_ids": [],
+      "inputs": ["q_bn"],
+      "outputs": ["reference_q_bn", "reference_rate_b_rad_s"]
+    }
+  ],
+  "control_plans": [
+    {
+      "id": 1,
+      "name": "magnetic_speed_damping",
+      "magnetic_mode": 2,
+      "wheel_mode": 0,
+      "thruster_mode": 0,
+      "primary_channel": 1,
+      "algorithm_ids": ["AC_Mag_SpeedDamp"],
+      "overlays": []
+    },
+    {
+      "id": 2,
+      "name": "wheel_attitude",
+      "magnetic_mode": 0,
+      "wheel_mode": 2,
+      "thruster_mode": 0,
+      "primary_channel": 2,
+      "algorithm_ids": ["AC_Wheel_PD", "ReactionWheelAllocator"],
+      "overlays": []
+    },
+    {
+      "id": 3,
+      "name": "magnetic_safe",
+      "magnetic_mode": 1,
+      "wheel_mode": 0,
+      "thruster_mode": 0,
+      "primary_channel": 1,
+      "algorithm_ids": ["AC_Mag_Safe"],
+      "overlays": []
+    },
+    {
+      "id": 4,
+      "name": "wheel_speed_spinup",
+      "magnetic_mode": 0,
+      "wheel_mode": 1,
+      "thruster_mode": 0,
+      "primary_channel": 2,
+      "algorithm_ids": ["AC_Wheel_Speed", "ReactionWheelAllocator"],
+      "overlays": []
+    }
+  ],
+  "runtime_algorithm_ids": [
+    "AC_Mag_Unload",
+    "AC_Thruster_PhasePlane6",
+    "AC_Wheel_Speed",
+    "AD_OnlyBySTR",
+    "AD_STRGyroMEKF",
+    "Attitude_Guidance",
+    "TargetTrackGuidance",
+    "ThrusterAllocator",
+    "ThrusterRateDamping"
+  ]
+}

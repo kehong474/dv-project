@@ -1,0 +1,22 @@
+Reached CmdScript EOF at Time = 0.000000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is   0% Complete at Time =        0.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  10% Complete at Time =      700.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  20% Complete at Time =     1400.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  30% Complete at Time =     2100.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  40% Complete at Time =     2800.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  50% Complete at Time =     3500.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  60% Complete at Time =     4200.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  70% Complete at Time =     4900.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  80% Complete at Time =     5600.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is  90% Complete at Time =     6300.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l3-001/trials/t03_spin/InOut/ is 100% Complete at Time =     7000.000
+     Total Run Time =     48.05 sec
+     Sim Speed =   145.68 x Real
+DBG speed wc=4 rc=4 kp=0.0001 err0=200 tq0=0.02
+DBG alloc cnt=4 lim0=0.025 tq0=0.02
+DBG speed wc=4 rc=4 kp=0.0001 err0=100 tq0=0.01
+DBG alloc cnt=4 lim0=0.025 tq0=0.01
+DBG speed wc=4 rc=4 kp=0.0001 err0=50 tq0=0.005
+DBG alloc cnt=4 lim0=0.025 tq0=0.005
+DBG speed wc=4 rc=4 kp=0.0001 err0=25 tq0=0.0025
+DBG alloc cnt=4 lim0=0.025 tq0=0.0025

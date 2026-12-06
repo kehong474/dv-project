@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH 修复回合 · ARTS1422</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/d3.v7.min.js"></script>
+  <script defer src="data/index.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">D</span><span>DSH / EXPLAINER<small>ARTS1422 · PROJECT 03</small></span></a>
+    <nav aria-label="视图">
+      <p class="nav-caption">解释</p>
+      <button data-view="overview" class="active"><span>01</span>回合总览</button>
+      <button data-view="round"><span>02</span>回合详解</button>
+      <p class="nav-caption nav-second">证据</p>
+      <button data-view="execution"><span>03</span>执行轨迹</button>
+      <button data-view="context"><span>04</span>上下文与输出</button>
+      <button data-view="validation"><span>05</span>全部评测</button>
+      <button data-view="code"><span>06</span>代码快照</button>
+      <button data-view="quality"><span>07</span>原始记录</button>
+    </nav>
+    <div class="sidebar-foot"><span class="live-dot"></span>本地原始记录驱动<p>D3 7.9 · 离线可用<br>5 sessions / DeepSeek Flash</p></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span id="breadcrumb">数据探索 / 数据概览</span><span class="top-note">Agent Harness · GNC</span></header>
+    <main>
+      <div class="page-head"><div><p class="eyebrow" id="page-eyebrow">OBSERVE · CONNECT · EXPLAIN</p><h1 id="page-title">DSH 运行数据，展开来看。</h1><p class="subtitle" id="page-description">把工具调用、流式输出、试验反馈与代码变化放回同一条执行轨迹。</p></div><a class="quiet-link" href="README.md">使用说明 ↗</a></div>
+      <div id="run-controls" class="run-controls" hidden><span>选择运行</span><div id="run-buttons" class="segmented" role="group" aria-label="选择运行"></div><span id="run-note" class="muted"></span></div>
+      <div id="loading" role="status" hidden>正在加载完整运行记录…</div>
+      <div id="error" role="alert" hidden></div>
+      <section id="view-overview" class="view">
+        <div class="stats" id="overview-stats"></div>
+        <div class="section-heading"><div><h2>每条运行，被评测切成几个回合</h2><p>一个回合 = 上次评测反馈之后的全部步骤，直到下一次评测反馈。圆点是评测结果，数字是未通过的验收项数。点击任一回合查看它的失败项、执行过程与代码改动。</p></div>
+          <div class="legend"><span><i class="swatch" style="--color:#d5dde1"></i>工作段</span><span><i class="swatch hatch"></i>等待验证</span><span><i class="swatch" style="--color:var(--change)"></i>直接修改</span><span><i class="swatch" style="--color:var(--fail)"></i>错误 / 非零退出</span><span><i class="dot-key fail"></i>FAIL</span><span><i class="dot-key pass"></i>PASS</span><span><i class="dot-key dev"></i>开发评测</span></div></div>
+        <div id="round-strip" class="chart" aria-label="各次运行的回合条带"></div>
+        <div class="section-heading"><div><h2>回合对照</h2><p>触发原因取自上一轮评测的失败项；工作构成只统计评测启动之前的工具调用。不同任务的验收项不同，行与行之间不作能力比较。</p></div></div>
+        <div id="round-table" class="table-scroll"></div>
+        <div class="section-heading"><div><h2>三个回合，三个结论</h2><p>每个结论都落在一个具体回合上，可以进入查看证据。</p></div></div>
+        <div class="findings">
+          <button class="finding" data-case="L3:1"><span class="case-number">01 / L3 · 回合 2</span><h3>改了代码，结果一模一样</h3><p>12 项失败 → 12 项失败，全部指标相同。这一回合加入的是诊断输出，做了修改不等于有改善。</p><span class="link-text">进入回合 ↗</span></button>
+          <button class="finding" data-case="L1:1"><span class="case-number">02 / L1 · L2 · 回合 2</span><h3>角度达标，为什么还失败？</h3><p>唯一失败项是保持角速度。两次运行都改了制导滚转参考，没有去调控制增益。</p><span class="link-text">进入回合 ↗</span></button>
+          <button class="finding" data-case="L4:0"><span class="case-number">03 / L4 · 回合 1</span><h3>“一次通过”之前的两个回合</h3><p>正式试验只有一次且通过，但之前有一次失败的开发评测和一次构建错误。</p><span class="link-text">进入回合 ↗</span></button>
+        </div>
+        <details id="background"><summary>运行背景：工具分布与上下文增长</summary>
+          <div class="section-heading"><div><h2>工具接口的调用次数</h2><p>Shell 内部还包含读取、修改、构建和仿真。</p></div><span class="small-tag">点击运行，进入时间线</span></div>
+          <div id="overview-tools" class="chart" aria-label="各次运行的工具调用分布"></div>
+          <div class="two-column">
+            <section><div class="section-heading"><div><h2>上下文一直在累积</h2><p>每次输入 = 未缓存输入 + 缓存读取；按模型响应步骤对齐。</p></div></div><div id="overview-context" class="chart"></div></section>
+            <section><div class="section-heading"><div><h2>任务记录</h2><p>每种任务只有一条运行；下表用于探索，不作能力排名。</p></div></div><div id="overview-table"></div></section>
+          </div>
+        </details>
+        <p class="method-note">分析单位是回合，不是运行总数。五条轨迹来自同一模型、各一次运行，只支持案例解释，不支持一般规律。试验是运行中的尝试，不当作独立 Agent。</p>
+      </section>
+      <section id="view-round" class="view" hidden>
+        <div id="round-picker" class="round-picker" role="group" aria-label="选择回合"></div>
+        <div id="round-headline"></div>
+        <div class="two-column round-top">
+          <section><div class="section-heading"><div><h2>哪些验收项变了</h2><p>只列出前后任一次未通过的项；两次都通过的项折叠。</p></div></div><div id="round-gates"></div></section>
+          <section><div class="section-heading"><div><h2>这一回合改了什么</h2><p>快照差异来自相邻正式试验；直接修改来自工具调用记录。点击文件，在下方时间线上标出对应调用。</p></div></div><div id="round-code"></div></section>
+        </div>
+        <div class="section-heading"><div><h2>回合内的执行过程</h2><p>从上一轮反馈到本轮反馈。斜纹区间是评测已启动、等待结果的时段。点击任一标记查看该步骤。</p></div><div id="round-legend" class="legend"></div></div>
+        <div id="round-timeline" class="chart" aria-label="回合内执行时间线"></div>
+        <div id="round-context" class="chart" aria-label="回合内输入上下文"></div>
+        <div id="round-step"></div>
+        <div class="section-heading"><div><h2>三层解释，分开标注</h2><p>观察到的事实、Agent 自己的说法、分析者的推断，可信程度不同，不混在一起。</p></div></div>
+        <div id="round-layers" class="layers"></div>
+      </section>
+      <section id="view-execution" class="view" hidden>
+        <div class="panel-heading"><h2>执行时间线</h2><div class="inline-controls"><span id="time-window"></span><button id="reset-time">查看全程</button></div></div>
+        <p class="chart-note">拖动下方概览选取时间段；点击模型响应或工具调用，查看完整记录。工具条表示调用到返回，后台任务可能继续执行。</p>
+        <div id="timeline-legend" class="legend"></div>
+        <div id="timeline" class="chart"></div><div id="timeline-brush" class="chart brush-chart"></div>
+        <div class="step-nav"><button id="step-prev" aria-label="上一个模型步骤">←</button><label for="step-range">模型步骤 <strong id="step-label"></strong></label><input id="step-range" type="range" min="1" value="1"><button id="step-next" aria-label="下一个模型步骤">→</button></div>
+        <div class="execution-detail"><section id="step-detail"></section><section id="call-detail"></section></div>
+      </section>
+      <section id="view-context" class="view" hidden>
+        <div class="stats" id="context-stats"></div>
+        <div class="section-heading"><div><h2>输入上下文如何增长</h2><p>缓存读取和未缓存输入可相加；曲线累计处理历史，不能理解为独立新增文本或费用。</p></div></div>
+        <div id="context-area" class="chart"></div>
+        <div class="two-column"><section><div class="section-heading"><div><h2>工具结果与下一步输入增长</h2><p>每点连接相邻响应；字符与 tokens 是不同单位，相关性不表示因果。</p></div></div><div id="context-scatter" class="chart"></div></section><section><div class="section-heading"><div><h2>最大的上下文跳增</h2><p>点击回到前一步工具结果；按输入上下文增量排列。</p></div></div><div id="context-jumps"></div></section></div>
+        <div class="section-heading"><div><h2>输出生成的时间组成</h2><p>来自原始 stream 的时间段；流式片段不等于供应商计费 tokens，空 reasoning 也不等于没有内部推理。</p></div></div><div id="stream-totals" class="chart"></div>
+      </section>
+      <section id="view-validation" class="view" hidden>
+        <div id="validation-summary" class="callout"></div>
+        <div class="section-heading"><div><h2>每次尝试，哪些要求没有通过？</h2><p>点击试验标题或单元格查看证据。灰色代表未提供，不能填成通过。</p></div><div class="legend"><span><i class="swatch pass"></i>通过</span><span><i class="swatch fail"></i>失败</span><span><i class="swatch unknown"></i>未提供</span></div></div>
+        <div id="gate-matrix" class="matrix-wrap"></div>
+        <div id="evaluation-detail"></div>
+        <div class="section-heading"><div><h2>执行异常与归档恢复</h2><p>工具错误、明确非零退出码、评测失败和归档异常分别记录；不从 error 关键词推断失败。</p></div></div><div id="error-list"></div>
+      </section>
+      <section id="view-code" class="view" hidden>
+        <div class="inline-controls code-controls"><label>试验变化 <select id="diff-pair"></select></label><label>变化文件 <select id="diff-file"></select></label><button id="diff-trace">查看相关执行</button></div>
+        <p id="diff-summary" class="chart-note"></p><div id="diff-view"></div>
+        <div class="section-heading"><div><h2>直接读取与修改的文件</h2><p>以专用工具路径与结果元信息为依据；Shell 命令完整保留，但不把字符串中的路径猜成确定的文件写入。</p></div></div><div id="file-activity" class="chart"></div>
+        <div id="live-diff-detail"></div>
+      </section>
+      <section id="view-quality" class="view" hidden>
+        <div id="quality-summary" class="stats"></div><div id="quality-notes"></div>
+        <div class="section-heading"><div><h2>源记录浏览器</h2><p>保留全部 native 记录及原始字段，包含工具参数、完整结果、meta 差异和 stream 时序。</p></div></div>
+        <div class="inline-controls"><label>类型 <select id="record-type"><option value="">全部类型</option></select></label><label>查找 <input id="record-search" placeholder="seq、callId 或原文关键词"></label><span id="record-count"></span></div>
+        <div class="record-browser"><div id="record-list"></div><pre id="raw-record" class="code-block"></pre></div>
+        <div class="section-heading"><div><h2>归档清单与当前文件</h2><p>历史哈希差异保留为事实；脱敏和子集整理可能改变文件，不能据此直接认定损坏。</p></div></div><div class="inline-controls"><label>清单状态 <select id="hash-filter"><option value="">全部</option><option value="match">哈希匹配</option><option value="mismatch">哈希不同</option><option value="missing">清单文件缺失</option></select></label></div><div id="hash-table"></div>
+      </section>
+      <footer>DSH GNC archive · native 作为执行事实来源 · 原始数据只读 <span id="footer-checks"></span></footer>
+    </main>
+  </div>
+  <div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

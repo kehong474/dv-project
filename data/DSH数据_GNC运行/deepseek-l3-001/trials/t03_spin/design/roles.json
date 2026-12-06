@@ -1,0 +1,9 @@
+{
+  "detumble": 1,
+  "spinup": 2,
+  "sun_capture": 3,
+  "sun_hold": 4,
+  "slew": 5,
+  "safe": 6,
+  "inertial": 7
+}

@@ -1,0 +1,14 @@
+Reached CmdScript EOF at Time = 0.000000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is   0% Complete at Time =        0.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  10% Complete at Time =      120.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  20% Complete at Time =      240.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  30% Complete at Time =      360.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  40% Complete at Time =      480.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  50% Complete at Time =      600.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  60% Complete at Time =      720.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  70% Complete at Time =      840.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  80% Complete at Time =      960.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is  90% Complete at Time =     1080.000
+    42 Case /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/InOut/ is 100% Complete at Time =     1200.000
+     Total Run Time =      5.75 sec
+     Sim Speed =   208.70 x Real

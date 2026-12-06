@@ -1,0 +1,8 @@
+{
+  "reason": "Windows WinError1920 while is_file() on WSL Model symlink during final artifact indexing",
+  "simulation_and_agent_artifacts_unchanged": true,
+  "source_and_raw_output_hashes_verified": true,
+  "protected_tool_hashes_verified": true,
+  "dsh_exit_code": "not persisted before bookkeeping exception; final model event verified",
+  "recovery_script": "scripts/recover_difficulty_archive.py"
+}

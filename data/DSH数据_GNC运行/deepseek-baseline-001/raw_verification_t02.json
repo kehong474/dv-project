@@ -1,0 +1,45 @@
+{
+  "trial": "runs\\deepseek-baseline-001\\trials\\t02-kp10-kd30\\InOut",
+  "task_id": "sun_capture_001",
+  "status": "PASS",
+  "checks": {
+    "samples_expected": true,
+    "complete_timebase": true,
+    "all_raw_finite": true,
+    "svb_unit": true,
+    "aligned_telemetry": true,
+    "hold_sun": true,
+    "hold_rate": true,
+    "actuator_torque": true,
+    "actuator_momentum": true,
+    "quaternion_norm": true,
+    "no_fault": true,
+    "sun_mode": true,
+    "no_nan_in_telemetry": true,
+    "mode_events_initial_only": true
+  },
+  "metrics": {
+    "samples": 6001,
+    "dt_s": 0.2,
+    "initial_sun_error_deg": 29.032025337883727,
+    "hold_samples": 601,
+    "hold_max_sun_error_deg": 0.004747907943492957,
+    "hold_max_sun_error_time_s": 1200.0,
+    "final_sun_error_deg": 0.004747907943492957,
+    "hold_max_rate_norm_deg_s": 0.016281488092323063,
+    "hold_max_rate_time_s": 1200.0,
+    "final_rate_norm_deg_s": 0.016281488092323063,
+    "max_wheel_torque_nm": 0.14,
+    "max_wheel_torque_time_s": 1.2,
+    "max_wheel_torque_wheel": 1,
+    "max_wheel_momentum_nms": 6.493319,
+    "max_quaternion_norm_error": 7.85419480564542e-08,
+    "sensor_valid_mask_distinct": [
+      1309,
+      9501,
+      9565
+    ],
+    "sensor_invalid_sample_count": 6000,
+    "mode_event_count": 6001
+  }
+}

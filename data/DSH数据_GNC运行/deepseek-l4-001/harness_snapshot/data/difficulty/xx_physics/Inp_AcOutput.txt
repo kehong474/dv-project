@@ -1,0 +1,15 @@
+<<<<<<<<<<<<<<<<<<  AC Outputs for 42  >>>>>>>>>>>>>>>>>>>
+TRUE   1.0   ! Ac Tlm Enabled, Interval
+FALSE  5.0   ! AcG Tlm Enabled, Interval
+FALSE  5.0   ! Ac_GCmd Tlm Enabled, Interval
+TRUE   0.25  ! AcGyro Tlm Enabled, Interval
+TRUE   0.25  ! AcMAG Tlm Enabled, Interval
+TRUE   0.25  ! AcCSS Tlm Enabled, Interval
+FALSE  5.0   ! AcFSS Tlm Enabled, Interval
+TRUE   0.25  ! AcST Tlm Enabled, Interval
+TRUE   0.25  ! AcGPS Tlm Enabled, Interval
+FALSE  5.0   ! AcAccel Tlm Enabled, Interval
+TRUE   0.25  ! AcWhl Tlm Enabled, Interval
+TRUE   0.25  ! AcMTB Tlm Enabled, Interval
+TRUE   0.25  ! AcThr Tlm Enabled, Interval
+TRUE   0.25  ! AcCmd Tlm Enabled, Interval

@@ -1,0 +1,25 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.claude/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local secrets & private LLM API config (NEVER commit)
+code/orbit/llm_config.json
+.env
+.env.*
+
+# Redundant large binary archives & non-reproduction course slides/media
+data/DSH数据_GNC运行.zip
+doc/Group_1.rar
+doc/orbit-ui-212.zip
+doc/*.pptx
+doc/*.fig
+doc/*.jpg
+presentation/

@@ -1,0 +1,68 @@
+[
+  {
+    "run": "Baseline",
+    "from_trial": "t01-starter",
+    "to_trial": "t02-kp10-kd30",
+    "changed": [
+      "gains.json",
+      "v2_mini/config/algorithm_parameters.json"
+    ],
+    "added": [],
+    "removed": []
+  },
+  {
+    "run": "L1",
+    "from_trial": "trial01_baseline",
+    "to_trial": "trial02_orbitnormal",
+    "changed": [
+      "v2_mini/src/AcGuidance.c"
+    ],
+    "added": [],
+    "removed": []
+  },
+  {
+    "run": "L2",
+    "from_trial": "t01-detumble-to-sun",
+    "to_trial": "t02-inertial-roll-reference",
+    "changed": [
+      "v2_mini/src/AcGuidance.c"
+    ],
+    "added": [],
+    "removed": []
+  },
+  {
+    "run": "L3",
+    "from_trial": "t01_chain",
+    "to_trial": "t02_debug",
+    "changed": [
+      "v2_mini/src/AcActuatorAllocate.c",
+      "v2_mini/src/AcControlLawManager.c"
+    ],
+    "added": [],
+    "removed": []
+  },
+  {
+    "run": "L3",
+    "from_trial": "t02_debug",
+    "to_trial": "t03_spin",
+    "changed": [
+      "v2_mini/config/work_mode_table.json",
+      "v2_mini/src/AcL3Mission.c"
+    ],
+    "added": [],
+    "removed": []
+  },
+  {
+    "run": "L3",
+    "from_trial": "t03_spin",
+    "to_trial": "t04_fast_slew",
+    "changed": [
+      "v2_mini/config/algorithm_parameters.json",
+      "v2_mini/src/AcActuatorAllocate.c",
+      "v2_mini/src/AcControlLawManager.c",
+      "v2_mini/src/AcL3Mission.c"
+    ],
+    "added": [],
+    "removed": []
+  }
+]

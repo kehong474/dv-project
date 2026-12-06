@@ -1,0 +1,141 @@
+{
+  "schema_version": "ac_42_template_release/1.0",
+  "template_id": "v2_mini",
+  "package_version": "2.4.1",
+  "status": "released",
+  "independent_root": true,
+  "algorithm_library": {
+    "name": "GNC_Corelib",
+    "package_version": "7.0.2",
+    "release_id": "gnc-corelib-v7.0.2",
+    "catalog_schema": "gnc_corelib_catalog/1.0",
+    "selection_policy": "canonical unsuffixed API"
+  },
+  "baseline_algorithm_closure_size": 17,
+  "active_work_modes": [
+    {
+      "id": 1,
+      "name": "Magnetic detumble",
+      "control": "magnetic_speed_damping"
+    },
+    {
+      "id": 2,
+      "name": "Sun pointing",
+      "control": "wheel_attitude"
+    },
+    {
+      "id": 3,
+      "name": "Safe magnetic",
+      "control": "magnetic_safe"
+    }
+  ],
+  "editable_authorities": [
+    "config/work_mode_table.json",
+    "config/algorithm_call_table.json",
+    "config/algorithm_parameters.json",
+    "src/*.c (handwritten)",
+    "include/*.h (handwritten)",
+    "tools/",
+    "build/42_template.mk",
+    "build/task_sources.mk (optional)",
+    "task/ (handwritten modules)"
+  ],
+  "generated_outputs": [
+    "config/task_algorithm_selection.generated.json",
+    "include/AcModeTables.generated.h",
+    "src/AcModeTables.generated.c",
+    "include/AcModeBindings.generated.h",
+    "src/AcModeBindings.generated.c",
+    "include/AcConditionGates.generated.h",
+    "src/AcConditionGates.generated.c",
+    "include/AcTaskExtensions.generated.h",
+    "src/AcTaskExtensions.generated.c"
+  ],
+  "generated_interface": {
+    "include_stable_headers": [
+      "AcFswTypes.h",
+      "AcModeTables.h"
+    ],
+    "functions": [
+      {
+        "return": "int",
+        "name": "AcModeTablesValidate",
+        "parameters": []
+      },
+      {
+        "return": "const AcWorkModeDefinition *",
+        "name": "AcModeTableFindWorkMode",
+        "parameters": [
+          "uint32_t work_mode_id"
+        ]
+      },
+      {
+        "return": "uint32_t",
+        "name": "AcModePackControlWord",
+        "parameters": [
+          "const AcControlPlan *plan"
+        ]
+      },
+      {
+        "return": "const AcFswConfig *",
+        "name": "AcModeTableDefaultConfig",
+        "parameters": []
+      }
+    ]
+  },
+  "runtime_owned_files": [
+    "include/AcFswTypes.h",
+    "include/gnc/fsw/gnc_fsw_types.h",
+    "include/AcModeTables.h",
+    "include/AcGncExtension.h",
+    "include/AcGuidanceTaskTemplate.h",
+    "include/AcDeterminationPolicy.h",
+    "include/AcMomentumUnloadManager.h",
+    "src/42fsw.c",
+    "src/AcFswManager.c",
+    "src/AcGncExtension.c",
+    "src/AcSensorIngest.c",
+    "src/AcMissionMode.c",
+    "src/AcWorkMode.c",
+    "src/AcWorkModeManager.c",
+    "src/AcDetermination.c",
+    "src/AcDeterminationPolicy.c",
+    "src/AcGuidance.c",
+    "src/AcGuidanceTaskTemplate.c",
+    "src/AcControlMode.c",
+    "src/AcControlModeManager.c",
+    "src/AcControlCalc.c",
+    "src/AcControlLawManager.c",
+    "src/AcMomentumUnloadManager.c",
+    "src/AcMagneticCycleManager.c",
+    "src/AcActuatorAllocate.c",
+    "src/AcActuatorCommit.c",
+    "src/AcTelemetryPublish.c",
+    "include/AcTaskPolicy.h",
+    "include/AcGuidanceRuntime.h",
+    "src/AcTaskPolicy.c",
+    "include/AcConditionGates.h",
+    "src/AcConditionGates.c"
+  ],
+  "build_entry_points": [
+    "tools/generate_mode_tables.py",
+    "tools/materialize_corelib.py",
+    "tools/build_42_template.py",
+    "build/42_template.Makefile"
+  ],
+  "test_entry_point": "python -m unittest discover -s tests -v",
+  "agent_entry": "Agent.md",
+  "development_guide": "docs/DEVELOPMENT.md",
+  "reading_map": "docs/READING_MAP.md",
+  "build_pipeline_guide": "docs/BUILD_PIPELINE.md",
+  "corelib_adaptation_guide": "docs/CORELIB_ADAPTATION.md",
+  "agent_usage_guide": "docs/AGENT_USAGE.md",
+  "sensor_telemetry_output": "InOut/FswSensorTelemetry.csv",
+  "plant_truth_outputs": [
+    "InOut/AcTruth*.csv"
+  ],
+  "reference_run": "tools/run_reference_case.py",
+  "stimulus_abi": "gnc_runtime_stimulus_env/2.0",
+  "extension_policy": "Handwritten task modules are workspace-owned. Released template sources are read-only; declared transition gates, task extensions, and verification stimulus are compiled or materialized without editing the release template.",
+  "transition_gate_guide": "docs/TRANSITION_GATES.md"
+}

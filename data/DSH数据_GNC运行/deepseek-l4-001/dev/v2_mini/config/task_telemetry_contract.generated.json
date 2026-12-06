@@ -1,0 +1,220 @@
+{
+  "columns": [
+    "Time",
+    "ModeId",
+    "body_rate_max_deg_s",
+    "wheel_speed_error_max_rpm",
+    "attitude_valid",
+    "sun_vector_valid",
+    "sun_error_deg",
+    "maneuver_reference_complete",
+    "attitude_error_deg",
+    "hardware_fault_active",
+    "recovery_ready_active",
+    "attitude_timeout_active",
+    "mode_elapsed_since_entry_s",
+    "payload_sun_angle_deg",
+    "command_target_payload_sun_angle_deg",
+    "slew_destination_inertial",
+    "slew_destination_lvlh",
+    "rate_valid",
+    "wheel_feedback_valid",
+    "y_plane_error_deg",
+    "wheel_momentum_max_nms",
+    "unload_active",
+    "maneuver_angle_deg"
+  ],
+  "generated_from_runtime_plan_sha256": "1ebb8ea38aac51e91cb4ac3dde824662030d7f15eae5b78d5f3e05ec39f9255f",
+  "schema_version": "gnc_task_telemetry_contract/1.0",
+  "signals": [
+    {
+      "column": "body_rate_max_deg_s",
+      "evidence_layer": "measurement",
+      "id": 0,
+      "index": 0,
+      "name": "body_rate_max_deg_s",
+      "producer": "builtin",
+      "unit": "deg/s"
+    },
+    {
+      "column": "wheel_speed_error_max_rpm",
+      "evidence_layer": "measurement",
+      "id": 1,
+      "index": 1,
+      "name": "wheel_speed_error_max_rpm",
+      "producer": "builtin",
+      "unit": "rpm"
+    },
+    {
+      "column": "attitude_valid",
+      "evidence_layer": "measurement",
+      "id": 2,
+      "index": 2,
+      "name": "attitude_valid",
+      "producer": "builtin",
+      "unit": "1"
+    },
+    {
+      "column": "sun_vector_valid",
+      "evidence_layer": "measurement",
+      "id": 3,
+      "index": 3,
+      "name": "sun_vector_valid",
+      "producer": "builtin",
+      "unit": "1"
+    },
+    {
+      "column": "sun_error_deg",
+      "evidence_layer": "measurement",
+      "id": 4,
+      "index": 4,
+      "name": "sun_error_deg",
+      "producer": "builtin",
+      "unit": "deg"
+    },
+    {
+      "column": "maneuver_reference_complete",
+      "evidence_layer": "measurement",
+      "id": 5,
+      "index": 5,
+      "name": "maneuver_reference_complete",
+      "producer": "builtin",
+      "unit": "1"
+    },
+    {
+      "column": "attitude_error_deg",
+      "evidence_layer": "measurement",
+      "id": 6,
+      "index": 6,
+      "name": "attitude_error_deg",
+      "producer": "builtin",
+      "unit": "deg"
+    },
+    {
+      "column": "hardware_fault_active",
+      "evidence_layer": "measurement",
+      "id": 7,
+      "index": 7,
+      "name": "hardware_fault_active",
+      "producer": "builtin",
+      "unit": "1"
+    },
+    {
+      "column": "recovery_ready_active",
+      "evidence_layer": "measurement",
+      "id": 8,
+      "index": 8,
+      "name": "recovery_ready_active",
+      "producer": "builtin",
+      "unit": "1"
+    },
+    {
+      "column": "attitude_timeout_active",
+      "evidence_layer": "measurement",
+      "id": 9,
+      "index": 9,
+      "name": "attitude_timeout_active",
+      "producer": "builtin",
+      "unit": "1"
+    },
+    {
+      "column": "mode_elapsed_since_entry_s",
+      "evidence_layer": "derived",
+      "id": 10,
+      "index": 10,
+      "name": "mode_elapsed_since_entry_s",
+      "producer": "task",
+      "unit": "s"
+    },
+    {
+      "column": "payload_sun_angle_deg",
+      "evidence_layer": "derived",
+      "id": 11,
+      "index": 11,
+      "name": "payload_sun_angle_deg",
+      "producer": "task",
+      "unit": "deg"
+    },
+    {
+      "column": "command_target_payload_sun_angle_deg",
+      "evidence_layer": "derived",
+      "id": 12,
+      "index": 12,
+      "name": "command_target_payload_sun_angle_deg",
+      "producer": "task",
+      "unit": "deg"
+    },
+    {
+      "column": "slew_destination_inertial",
+      "evidence_layer": "derived",
+      "id": 13,
+      "index": 13,
+      "name": "slew_destination_inertial",
+      "producer": "task",
+      "unit": "1"
+    },
+    {
+      "column": "slew_destination_lvlh",
+      "evidence_layer": "derived",
+      "id": 14,
+      "index": 14,
+      "name": "slew_destination_lvlh",
+      "producer": "task",
+      "unit": "1"
+    },
+    {
+      "column": "rate_valid",
+      "evidence_layer": "derived",
+      "id": 15,
+      "index": 15,
+      "name": "rate_valid",
+      "producer": "task",
+      "unit": "1"
+    },
+    {
+      "column": "wheel_feedback_valid",
+      "evidence_layer": "derived",
+      "id": 16,
+      "index": 16,
+      "name": "wheel_feedback_valid",
+      "producer": "task",
+      "unit": "1"
+    },
+    {
+      "column": "y_plane_error_deg",
+      "evidence_layer": "derived",
+      "id": 17,
+      "index": 17,
+      "name": "y_plane_error_deg",
+      "producer": "task",
+      "unit": "deg"
+    },
+    {
+      "column": "wheel_momentum_max_nms",
+      "evidence_layer": "derived",
+      "id": 18,
+      "index": 18,
+      "name": "wheel_momentum_max_nms",
+      "producer": "task",
+      "unit": "N.m.s"
+    },
+    {
+      "column": "unload_active",
+      "evidence_layer": "derived",
+      "id": 19,
+      "index": 19,
+      "name": "unload_active",
+      "producer": "task",
+      "unit": "1"
+    },
+    {
+      "column": "maneuver_angle_deg",
+      "evidence_layer": "derived",
+      "id": 20,
+      "index": 20,
+      "name": "maneuver_angle_deg",
+      "producer": "task",
+      "unit": "deg"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "schema_version": "gnc_signal_semantics/4.0",
+  "signals": [
+    {
+      "id": "TIME_J2000",
+      "source_kind": "measurement",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "time_j2000_s"
+      },
+      "quantity": "time",
+      "unit": "s",
+      "frame": "none",
+      "direction": "scalar",
+      "order": "scalar",
+      "validity": "GNC_FSW_TIME_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "measurement",
+      "truth_source": null,
+      "verification_eligible": true
+    },
+    {
+      "id": "GYRO_RATE_B",
+      "source_kind": "measurement",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "gyro_rate_b_rad_s"
+      },
+      "quantity": "angular_rate",
+      "unit": "rad/s",
+      "frame": "B",
+      "direction": "B_relative_N_resolved_B",
+      "order": "xyz",
+      "validity": "GNC_FSW_GYRO_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "measurement",
+      "truth_source": null,
+      "verification_eligible": true
+    },
+    {
+      "id": "MAGNETIC_FIELD_B",
+      "source_kind": "measurement",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "magnetic_field_b_t"
+      },
+      "quantity": "magnetic_flux_density",
+      "unit": "T",
+      "frame": "B",
+      "direction": "environment_vector_resolved_B",
+      "order": "xyz",
+      "validity": "GNC_FSW_MAGNETIC_FIELD_B_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "measurement",
+      "truth_source": null,
+      "verification_eligible": true
+    },
+    {
+      "id": "SUN_VECTOR_B",
+      "source_kind": "measurement",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "sun_vector_b_unit"
+      },
+      "quantity": "direction",
+      "unit": "1",
+      "frame": "B",
+      "direction": "spacecraft_to_sun_resolved_B",
+      "order": "xyz",
+      "validity": "GNC_FSW_SUN_VECTOR_B_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "measurement",
+      "truth_source": null,
+      "verification_eligible": true
+    },
+    {
+      "id": "STAR_Q_BN",
+      "source_kind": "measurement",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "star_q_bn_scalar_last"
+      },
+      "quantity": "attitude",
+      "unit": "1",
+      "frame": "BN",
+      "direction": "maps_N_coordinates_to_B",
+      "order": "vector_first_scalar_last",
+      "validity": "GNC_FSW_STAR_TRACKER_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "measurement",
+      "truth_source": null,
+      "verification_eligible": true
+    },
+    {
+      "id": "MAGNETIC_FIELD_N",
+      "source_kind": "environment",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "magnetic_field_n_t"
+      },
+      "quantity": "magnetic_flux_density",
+      "unit": "T",
+      "frame": "N",
+      "direction": "environment_vector_resolved_N",
+      "order": "xyz",
+      "validity": "GNC_FSW_MAGNETIC_FIELD_N_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "truth",
+      "truth_source": "42.magnetic_field_n_t",
+      "verification_eligible": true
+    },
+    {
+      "id": "SUN_VECTOR_N",
+      "source_kind": "environment",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "sun_vector_n_unit"
+      },
+      "quantity": "direction",
+      "unit": "1",
+      "frame": "N",
+      "direction": "spacecraft_to_sun_resolved_N",
+      "order": "xyz",
+      "validity": "GNC_FSW_SUN_VECTOR_N_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "truth",
+      "truth_source": "42.sun_vector_n_unit",
+      "verification_eligible": true
+    },
+    {
+      "id": "POSITION_N",
+      "source_kind": "environment",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "position_n_m"
+      },
+      "quantity": "position",
+      "unit": "m",
+      "frame": "N",
+      "direction": "central_body_to_spacecraft_resolved_N",
+      "order": "xyz",
+      "validity": "GNC_FSW_EPHEMERIS_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "truth",
+      "truth_source": "42.position_n_m",
+      "verification_eligible": true
+    },
+    {
+      "id": "VELOCITY_N",
+      "source_kind": "environment",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "velocity_n_m_s"
+      },
+      "quantity": "velocity",
+      "unit": "m/s",
+      "frame": "N",
+      "direction": "spacecraft_relative_central_body_resolved_N",
+      "order": "xyz",
+      "validity": "GNC_FSW_EPHEMERIS_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "truth",
+      "truth_source": "42.velocity_n_m_s",
+      "verification_eligible": true
+    },
+    {
+      "id": "FRAME_ON",
+      "source_kind": "environment",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "c_on_row_major"
+      },
+      "quantity": "rotation_matrix",
+      "unit": "1",
+      "frame": "ON",
+      "direction": "maps_N_coordinates_to_O",
+      "order": "row_major",
+      "validity": "GNC_FSW_FRAME_ON_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "truth",
+      "truth_source": "42.c_on_row_major",
+      "verification_eligible": true
+    },
+    {
+      "id": "ORBIT_RATE_ON_O",
+      "source_kind": "environment",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "orbit_angular_rate_on_o_rad_s"
+      },
+      "quantity": "angular_rate",
+      "unit": "rad/s",
+      "frame": "O",
+      "direction": "O_relative_N_resolved_O",
+      "order": "xyz",
+      "validity": "GNC_FSW_ORBIT_RATE_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "truth",
+      "truth_source": "42.orbit_angular_rate_on_o_rad_s",
+      "verification_eligible": true
+    },
+    {
+      "id": "NAV_Q_BN",
+      "source_kind": "navigation",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "q_bn_scalar_last"
+      },
+      "quantity": "attitude",
+      "unit": "1",
+      "frame": "BN",
+      "direction": "maps_N_coordinates_to_B",
+      "order": "vector_first_scalar_last",
+      "validity": "GNC_FSW_ATTITUDE_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "estimate",
+      "truth_source": "estimator.q_bn_scalar_last",
+      "verification_eligible": false
+    },
+    {
+      "id": "NAV_RATE_B",
+      "source_kind": "navigation",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "omega_bn_b_rad_s"
+      },
+      "quantity": "angular_rate",
+      "unit": "rad/s",
+      "frame": "B",
+      "direction": "B_relative_N_resolved_B",
+      "order": "xyz",
+      "validity": "GNC_FSW_RATE_VALID",
+      "update_semantics": "sampled",
+      "semantic_kind": "sample",
+      "evidence_layer": "estimate",
+      "truth_source": "estimator.omega_bn_b_rad_s",
+      "verification_eligible": false
+    },
+    {
+      "id": "MAGNETOMETER_READ_REQUESTED",
+      "source_kind": "control",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "magnetometer_read_request",
+        "telemetry_column": "MagnetometerReadRequest"
+      },
+      "quantity": "protocol_event",
+      "unit": "1",
+      "frame": "none",
+      "direction": "scalar",
+      "order": "scalar",
+      "validity": "always",
+      "update_semantics": "event_pulse",
+      "semantic_kind": "event",
+      "evidence_layer": "command",
+      "truth_source": null,
+      "verification_eligible": false
+    },
+    {
+      "id": "MAGNETOMETER_SAMPLE_ACCEPTED",
+      "source_kind": "control",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "magnetometer_sample_accepted",
+        "telemetry_column": "MagnetometerSampleAccepted"
+      },
+      "quantity": "protocol_event",
+      "unit": "1",
+      "frame": "none",
+      "direction": "scalar",
+      "order": "scalar",
+      "validity": "always",
+      "update_semantics": "event_pulse",
+      "semantic_kind": "event",
+      "evidence_layer": "command",
+      "truth_source": null,
+      "verification_eligible": false
+    },
+    {
+      "id": "RAW_MAGNETOMETER_READ_ALLOWED",
+      "source_kind": "control",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "raw_magnetometer_read_allowed",
+        "telemetry_column": "MagnetometerRawReadAllowed"
+      },
+      "quantity": "protocol_gate",
+      "unit": "1",
+      "frame": "none",
+      "direction": "scalar",
+      "order": "scalar",
+      "validity": "always",
+      "update_semantics": "state_level",
+      "semantic_kind": "level",
+      "evidence_layer": "command",
+      "truth_source": null,
+      "verification_eligible": false
+    },
+    {
+      "id": "HELD_MAGNETIC_FIELD_VALID",
+      "source_kind": "control",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "held_magnetic_field_valid",
+        "telemetry_column": "HeldMagneticFieldValid"
+      },
+      "quantity": "validity",
+      "unit": "1",
+      "frame": "none",
+      "direction": "scalar",
+      "order": "scalar",
+      "validity": "always",
+      "update_semantics": "state_level",
+      "semantic_kind": "level",
+      "evidence_layer": "command",
+      "truth_source": null,
+      "verification_eligible": false
+    },
+    {
+      "id": "MTB_COIL_ENERGIZED",
+      "source_kind": "actuator",
+      "producer": "GNC_FSW",
+      "publication": {
+        "field": "coil_energized",
+        "telemetry_column": "MtbCoilEnergized"
+      },
+      "quantity": "actuator_state",
+      "unit": "1",
+      "frame": "none",
+      "direction": "scalar",
+      "order": "scalar",
+      "validity": "always",
+      "update_semantics": "state_level",
+      "semantic_kind": "level",
+      "evidence_layer": "command",
+      "truth_source": null,
+      "verification_eligible": false
+    }
+  ]
+}

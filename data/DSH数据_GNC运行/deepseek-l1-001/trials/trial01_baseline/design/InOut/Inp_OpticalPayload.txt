@@ -1,0 +1,74 @@
+! Sidecar optical payload middleware configuration
+! This file is not parsed by 42init.c.
+! It is read by Source/AcOpticalPayload.c on first use.
+!
+! Supported fields:
+!   SC[i].Enabled = TRUE|FALSE
+!   SC[i].CounterpartID = j
+!   SC[i].BoreDir = POS_X|NEG_X|POS_Y|NEG_Y|POS_Z|NEG_Z
+!   SC[i].BeamSigma = value(rad)
+!   SC[i].SignalSigma = value(rad)
+!   SC[i].FovHalfAng = [h v] (rad)
+!   SC[i].NoiseSigma = [h v] (rad)
+!   SC[i].DwsReadyLim = [h v] (rad)
+!   SC[i].CmdLim = [h v] (rad)
+!   SC[i].RateLim = [h v] (rad/s)
+!   SC[i].TimeConst = [h v] (s)
+!   SC[i].FixedOptBias = [h v] (rad)
+!   SC[i].ScanRole = FRONT_DWELL|REAR_LISSAJOUS
+!   SC[i].DwellTime = sec
+!   SC[i].FineTrackHoldTime = sec
+!   SC[i].LostResetTime = sec
+!   SC[i].ScanAmpFrac = unitless
+!   SC[i].LisFreqHz = [fh fv]
+!   SC[i].LisPhase = [ph pv] (rad)
+!   SC[i].SpiralTau = sec
+!   SC[i].AcqSignalMin = unitless
+
+SC[0].Enabled = TRUE
+SC[0].CounterpartID = 1
+SC[0].BoreDir = NEG_X
+SC[0].BeamSigma = 3.3E-4
+SC[0].SignalSigma = 3.3E-4
+SC[0].FovHalfAng = [0.003 0.003]
+SC[0].NoiseSigma = [5.0E-6 5.0E-6]
+SC[0].DwsReadyLim = [3.0E-5 3.0E-5]
+SC[0].CmdLim = [0.0025 0.0025]
+SC[0].RateLim = [0.002 0.002]
+SC[0].TimeConst = [0.1 0.1]
+SC[0].FixedOptBias = [0.0012 -0.0008]
+SC[0].ScanRole = REAR_LISSAJOUS
+SC[0].DwellTime = 3.0
+SC[0].AcquireConfirmTime = 1.0
+SC[0].FineTrackHoldTime = 20.0
+SC[0].LostResetTime = 2.0
+SC[0].ScanAmpFrac = 0.85
+SC[0].LisFreqHz = [0.11 0.17]
+SC[0].LisPhase = [0.0 1.57079632679]
+SC[0].SpiralTau = 8.0
+SC[0].AcqSignalMin = 1.0E-6
+SC[0].ScanStepTime = 0.1
+
+SC[1].Enabled = TRUE
+SC[1].CounterpartID = 0
+SC[1].BoreDir = POS_X
+SC[1].BeamSigma = 3.3E-4
+SC[1].SignalSigma = 3.3E-4
+SC[1].FovHalfAng = [0.003 0.003]
+SC[1].NoiseSigma = [5.0E-6 5.0E-6]
+SC[1].DwsReadyLim = [3.0E-5 3.0E-5]
+SC[1].CmdLim = [0.0025 0.0025]
+SC[1].RateLim = [0.002 0.002]
+SC[1].TimeConst = [0.1 0.1]
+SC[1].FixedOptBias = [-0.0010 0.0011]
+SC[1].ScanRole = FRONT_DWELL
+SC[1].DwellTime = 100.0
+SC[1].AcquireConfirmTime = 1.0
+SC[1].FineTrackHoldTime = 20.0
+SC[1].LostResetTime = 2.0
+SC[1].ScanAmpFrac = 0.85
+SC[1].LisFreqHz = [0.11 0.17]
+SC[1].LisPhase = [0.0 1.57079632679]
+SC[1].SpiralTau = 8.0
+SC[1].AcqSignalMin = 1.0E-6
+SC[1].ScanStepTime = 0.1

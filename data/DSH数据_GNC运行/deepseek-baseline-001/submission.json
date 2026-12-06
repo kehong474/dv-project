@@ -1,0 +1,5 @@
+{
+  "trial": "runs/deepseek-baseline-001/trials/t02-kp10-kd30",
+  "gains": "runs/deepseek-baseline-001/gains.json",
+  "report": "runs/deepseek-baseline-001/report.md"
+}

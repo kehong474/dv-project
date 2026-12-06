@@ -1,0 +1,527 @@
+{
+  "id": "deepseek-l3-001",
+  "task_id": "difficulty-L3",
+  "level": "L3",
+  "kind": "dsh-difficulty",
+  "provider": "deepseek-official",
+  "model": "deepseek-flash",
+  "skill": "gnc-difficulty-test",
+  "status": "PASS",
+  "started_at": "2026-10-19T18:56:36.663829+00:00",
+  "protected_hashes": {
+    "data/difficulty/levels.json": "148a9886337442b9c61a09f9a852b247dc29c770121f5fb0a4dc72c9a161f8a8",
+    "common/eval/difficulty.py": "299ab72adc933d67aeae92e9ec633e4f526b098ea24c39823bb115f4a0b3ec2e",
+    "common/tools/difficulty_trial.py": "a26ad0c0726dbb63cbc47d857b37609efe7218fcdc44b4605ee8b41e1a08e810",
+    "common/agents/run_difficulty.py": "aad9485789d5e3a9dd5eae5f11db7f2e0c9e4d1841eb212b0315f9cddfaa4eb3",
+    "data/skills/gnc-difficulty-test/SKILL.md": "a3ee354eda74f4fbc20072135a9746b09ae73a6d606b1d6b143b43e31aee5b74",
+    "data/difficulty/xx_physics/Flex_Simple.txt": "5efb94b71a057cd319748d8fe3373849a6a2ec808e5476ae6d78346319d89dda",
+    "data/difficulty/xx_physics/Inp_AcOutput.txt": "bbdf7723d24dd51f25b2806a186928e1701b392c54f5c37a8fdce40545d10505",
+    "data/difficulty/xx_physics/Inp_Cmd.txt": "2c81d498d8e6d09fd176894546824b05a87a91bc49429b89bf720a8671c4c959",
+    "data/difficulty/xx_physics/Inp_CommLink.txt": "05deac229633a8b0d9c532c0c8fcd1090d882781cc764f21e9a42ff2668bee46",
+    "data/difficulty/xx_physics/Inp_FOV.txt": "374ab5192a666be3a49a56a20f580ceaf5712871ff3a7b040f0f7f63e422ebb1",
+    "data/difficulty/xx_physics/Inp_Graphics.txt": "5d94a82af57137c59b26334c3a91f6bb0da0a563e8aa115d198910e48d2deb1a",
+    "data/difficulty/xx_physics/Inp_IPC.txt": "588d9a6aba2f5883de61300554bdd428054b663563961b389d320a7135d8f55b",
+    "data/difficulty/xx_physics/Inp_NOS3.txt": "54d8edaa051b44825a10c6897a334c78349b43ed9235d6fb319b1a1f00745f79",
+    "data/difficulty/xx_physics/Inp_OpticalPayload.txt": "21ee156bca3ee2a72049b75918de5818d24cccf27af2c29ae34ee80d6283334b",
+    "data/difficulty/xx_physics/Inp_Region.txt": "921f575b781c2813cdb8744c8d3c6bc8b9f17b15fccd03465764a1953c08c3f5",
+    "data/difficulty/xx_physics/Inp_ScOutput.txt": "78cfcb65539420639359dbdb093d4889bb4c40ff29179653b5cf58d49a06757d",
+    "data/difficulty/xx_physics/Inp_Shaker.txt": "e8021b69476ac932682e63e1ebe447f4de5c1807259400324208499d0288853c",
+    "data/difficulty/xx_physics/Inp_Sim.txt": "49be9d4cffc77d61e78fe4d82d9144b5168a7075543936128c14064aa6528c90",
+    "data/difficulty/xx_physics/Inp_TDRS.txt": "991d7ae4b21b3fd7854032b327352f64bdf684773aa1fd7b916bc4fbcfc131cb",
+    "data/difficulty/xx_physics/Nodes_THR8_Assumed.txt": "1af7ac816cb9b629a0ccc9baf66c72256d134ad875cb3ab2cc9b7399cd24c45b",
+    "data/difficulty/xx_physics/Orb_LEO.txt": "f65089a0e97db0c3fd3ba6f80b816e6bc7ddc258e4ada55e61ee9a8d3b430468",
+    "data/difficulty/xx_physics/Orb_XXCubeSatSSO.txt": "dde93fcf9ffb8c96a9afe9c87746511afc292171e146e4e8fb66b87f928c12ba",
+    "data/difficulty/xx_physics/Readme.txt": "f59841b43c9f1e89d3bfc7f0ef072d36033bc30b4f5ffabad39166bb0c419097",
+    "data/difficulty/xx_physics/SC_CfsSat0.txt": "0127912512c77c956886633e3f8b8a0006ae0d0cedda5520ec1bdb09c45ab2e2",
+    "data/difficulty/xx_physics/SC_CfsSat1.txt": "cdaef549edfb2955501ca19bb876c90794c3b285abe9038fa953fee0fbb10752",
+    "data/difficulty/xx_physics/SC_XXCubeSatAdcs.txt": "cf811cae34cfe9c2adc127ddd3f8cc04ea8188f7122721bb1214f3c707b6bd83",
+    "data/difficulty/xx_physics/XXCubeSat_Preliminary.mtl": "28995dfc48a093a422c6053dc839a77f46a2311912430f462812913e299afb65",
+    "data/difficulty/xx_physics/XXCubeSat_Preliminary.obj": "49a52b83bc9d60494c50778270775e78d16c9d7a9852f8d5cbe46d6184797cbf"
+  },
+  "contract": {
+    "id": "L3",
+    "title": "恢复启旋、捕获、机动与精密惯性保持",
+    "duration_s": 7000,
+    "sample_s": 0.25,
+    "integrator_s": 0.05,
+    "initial_mode": 1,
+    "disturbances": true,
+    "detumble": true,
+    "full_mission": true,
+    "entry": "preconfigured",
+    "max_trials": 8,
+    "wall_budget_s": 1800,
+    "capture_rate_deg_s": 1.5,
+    "hold_sun_deg": 2,
+    "hold_rate_deg_s": 0.1,
+    "hold_window_s": 120,
+    "slew_command_s": 6000,
+    "slew_duration_s": 60,
+    "slew_angle_deg": 45,
+    "inertial_axis": [
+      1,
+      1,
+      1
+    ],
+    "pointing_3rms_deg": 0.016666666666666666,
+    "stability_axis_deg_s": 0.01,
+    "payload_sun_exclusion_deg": 10,
+    "wheel_torque_nm": 0.025,
+    "wheel_momentum_nms": 0.3,
+    "mag_dipole_am2": 2,
+    "seed": 42,
+    "notes": "新增精确定义：对日2deg/末120s、机动惯性轴[1,1,1]、6000s指令、避日10deg、3RMS角误差口径为benchmark冻结假设；不冒充原文完整指定。"
+  },
+  "process_id": 35768,
+  "submission": {
+    "trial": "runs/deepseek-l3-001/trials/t04_fast_slew",
+    "report": "runs/deepseek-l3-001/report.md",
+    "candidate": "runs/deepseek-l3-001/candidate"
+  },
+  "metrics": {
+    "initial_sun_error_deg": 147.78054811568595,
+    "initial_rate_norm_deg_s": 3.69882298556338,
+    "max_wheel_torque_nm": 0.025,
+    "max_wheel_momentum_nms": 0.089888,
+    "max_magnetic_moment_am2": 2.0,
+    "samples": 28001,
+    "mode_transitions": [
+      [
+        0.0,
+        1
+      ],
+      [
+        1568.0,
+        2
+      ],
+      [
+        1570.5,
+        3
+      ],
+      [
+        2196.25,
+        4
+      ],
+      [
+        6000.0,
+        5
+      ],
+      [
+        6149.75,
+        7
+      ]
+    ],
+    "detumble_exit_s": 1568.0,
+    "hold_max_sun_error_deg": 0.004124341100718928,
+    "hold_max_rate_norm_deg_s": 0.0035078848259009346,
+    "capture_max_rate_norm_deg_s": 1.4497831536315913,
+    "spinup_exit_rpm": [
+      199.60937499999997,
+      -199.60937499999997,
+      199.60937499999997,
+      -199.60937499999997
+    ],
+    "sun_hold_y_error_deg": 0.03295363149844979,
+    "slew_error_at_60s_deg": 0.011960589581318567,
+    "slew_min_payload_sun_angle_deg": 90.00021561655163,
+    "inertial_3rms_arcmin": 0.5059548237842437,
+    "inertial_hold_max_axis_rate_deg_s": 0.003661106345807559,
+    "inertial_target_q_bn": [
+      0.3246216375176092,
+      -0.5596027977448196,
+      0.6548515978761503,
+      0.39068527051731705
+    ]
+  },
+  "protected_files_unchanged": true,
+  "finished_at": "2026-10-19T19:11:36.623947+00:00",
+  "archived_at": "2026-10-19T19:12:51.726339+00:00",
+  "dsh_exit_code": null,
+  "dsh_final_event_present": true,
+  "archive_recovered": true,
+  "trials": [
+    {
+      "path": "runs/deepseek-l3-001/trials/t01_chain",
+      "schema": "gnc-difficulty-evaluation/1",
+      "level": "L3",
+      "status": "FAIL",
+      "gates": {
+        "timebase": true,
+        "normalized_truth": true,
+        "finite_commands": true,
+        "wheel_torque": true,
+        "wheel_momentum": true,
+        "magnetic_moment": true,
+        "no_fault": true,
+        "detumble_present": true,
+        "detumble_exit_below_1deg_s": true,
+        "detumble_magnetic_only": true,
+        "sun_hold_mode": false,
+        "sun_hold_error": false,
+        "sun_hold_rate": false,
+        "capture_rate": false,
+        "all_roles_defined": true,
+        "mode_sequence": false,
+        "spinup_200rpm_nullspace": false,
+        "sun_hold_inertial_y": false,
+        "slew_starts_on_command": false,
+        "slew_45deg_by_60s": false,
+        "slew_sun_exclusion": true,
+        "inertial_mode": false,
+        "inertial_pointing_3rms": false,
+        "inertial_stability": false
+      },
+      "metrics": {
+        "initial_sun_error_deg": 147.78054811568595,
+        "initial_rate_norm_deg_s": 3.69882298556338,
+        "max_wheel_torque_nm": 0.0,
+        "max_wheel_momentum_nms": 0.0,
+        "max_magnetic_moment_am2": 2.0,
+        "samples": 28001,
+        "mode_transitions": [
+          [
+            0.0,
+            1
+          ],
+          [
+            1568.0,
+            2
+          ]
+        ],
+        "detumble_exit_s": 1568.0,
+        "hold_max_sun_error_deg": 124.72659818928436,
+        "hold_max_rate_norm_deg_s": 1.5089171055496802,
+        "capture_max_rate_norm_deg_s": null,
+        "spinup_exit_rpm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sun_hold_y_error_deg": 27.776204929934103,
+        "slew_error_at_60s_deg": 89.40835395306789,
+        "slew_min_payload_sun_angle_deg": 72.14264214766109,
+        "inertial_3rms_arcmin": 25856.759572719922,
+        "inertial_hold_max_axis_rate_deg_s": 1.361141456424589,
+        "inertial_target_q_bn": [
+          0.4289920282887238,
+          0.8681141575796055,
+          -0.24812423907101192,
+          0.0278931704497709
+        ]
+      }
+    },
+    {
+      "path": "runs/deepseek-l3-001/trials/t02_debug",
+      "schema": "gnc-difficulty-evaluation/1",
+      "level": "L3",
+      "status": "FAIL",
+      "gates": {
+        "timebase": true,
+        "normalized_truth": true,
+        "finite_commands": true,
+        "wheel_torque": true,
+        "wheel_momentum": true,
+        "magnetic_moment": true,
+        "no_fault": true,
+        "detumble_present": true,
+        "detumble_exit_below_1deg_s": true,
+        "detumble_magnetic_only": true,
+        "sun_hold_mode": false,
+        "sun_hold_error": false,
+        "sun_hold_rate": false,
+        "capture_rate": false,
+        "all_roles_defined": true,
+        "mode_sequence": false,
+        "spinup_200rpm_nullspace": false,
+        "sun_hold_inertial_y": false,
+        "slew_starts_on_command": false,
+        "slew_45deg_by_60s": false,
+        "slew_sun_exclusion": true,
+        "inertial_mode": false,
+        "inertial_pointing_3rms": false,
+        "inertial_stability": false
+      },
+      "metrics": {
+        "initial_sun_error_deg": 147.78054811568595,
+        "initial_rate_norm_deg_s": 3.69882298556338,
+        "max_wheel_torque_nm": 0.0,
+        "max_wheel_momentum_nms": 0.0,
+        "max_magnetic_moment_am2": 2.0,
+        "samples": 28001,
+        "mode_transitions": [
+          [
+            0.0,
+            1
+          ],
+          [
+            1568.0,
+            2
+          ]
+        ],
+        "detumble_exit_s": 1568.0,
+        "hold_max_sun_error_deg": 124.72659818928436,
+        "hold_max_rate_norm_deg_s": 1.5089171055496802,
+        "capture_max_rate_norm_deg_s": null,
+        "spinup_exit_rpm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sun_hold_y_error_deg": 27.776204929934103,
+        "slew_error_at_60s_deg": 89.40835395306789,
+        "slew_min_payload_sun_angle_deg": 72.14264214766109,
+        "inertial_3rms_arcmin": 25856.759572719922,
+        "inertial_hold_max_axis_rate_deg_s": 1.361141456424589,
+        "inertial_target_q_bn": [
+          0.4289920282887238,
+          0.8681141575796055,
+          -0.24812423907101192,
+          0.0278931704497709
+        ]
+      }
+    },
+    {
+      "path": "runs/deepseek-l3-001/trials/t03_spin",
+      "schema": "gnc-difficulty-evaluation/1",
+      "level": "L3",
+      "status": "FAIL",
+      "gates": {
+        "timebase": true,
+        "normalized_truth": true,
+        "finite_commands": true,
+        "wheel_torque": true,
+        "wheel_momentum": true,
+        "magnetic_moment": true,
+        "no_fault": true,
+        "detumble_present": true,
+        "detumble_exit_below_1deg_s": true,
+        "detumble_magnetic_only": true,
+        "sun_hold_mode": true,
+        "sun_hold_error": true,
+        "sun_hold_rate": true,
+        "capture_rate": true,
+        "all_roles_defined": true,
+        "mode_sequence": false,
+        "spinup_200rpm_nullspace": true,
+        "sun_hold_inertial_y": true,
+        "slew_starts_on_command": true,
+        "slew_45deg_by_60s": false,
+        "slew_sun_exclusion": true,
+        "inertial_mode": false,
+        "inertial_pointing_3rms": true,
+        "inertial_stability": true
+      },
+      "metrics": {
+        "initial_sun_error_deg": 147.78054811568595,
+        "initial_rate_norm_deg_s": 3.69882298556338,
+        "max_wheel_torque_nm": 0.025,
+        "max_wheel_momentum_nms": 0.081098,
+        "max_magnetic_moment_am2": 2.0,
+        "samples": 28001,
+        "mode_transitions": [
+          [
+            0.0,
+            1
+          ],
+          [
+            1568.0,
+            2
+          ],
+          [
+            1570.5,
+            3
+          ],
+          [
+            2041.5,
+            4
+          ],
+          [
+            6000.0,
+            5
+          ]
+        ],
+        "detumble_exit_s": 1568.0,
+        "hold_max_sun_error_deg": 0.00412442072059878,
+        "hold_max_rate_norm_deg_s": 0.003505625866811803,
+        "capture_max_rate_norm_deg_s": 1.4497831536315913,
+        "spinup_exit_rpm": [
+          199.60937499999997,
+          -199.60937499999997,
+          199.60937499999997,
+          -199.60937499999997
+        ],
+        "sun_hold_y_error_deg": 0.03295363149844979,
+        "slew_error_at_60s_deg": 0.04880100005487574,
+        "slew_min_payload_sun_angle_deg": 90.00021586969228,
+        "inertial_3rms_arcmin": 0.5059393431046049,
+        "inertial_hold_max_axis_rate_deg_s": 0.003663486412488532,
+        "inertial_target_q_bn": [
+          0.3246216375176092,
+          -0.5596027977448196,
+          0.6548515978761503,
+          0.39068527051731705
+        ]
+      }
+    },
+    {
+      "path": "runs/deepseek-l3-001/trials/t04_fast_slew",
+      "schema": "gnc-difficulty-evaluation/1",
+      "level": "L3",
+      "status": "PASS",
+      "gates": {
+        "timebase": true,
+        "normalized_truth": true,
+        "finite_commands": true,
+        "wheel_torque": true,
+        "wheel_momentum": true,
+        "magnetic_moment": true,
+        "no_fault": true,
+        "detumble_present": true,
+        "detumble_exit_below_1deg_s": true,
+        "detumble_magnetic_only": true,
+        "sun_hold_mode": true,
+        "sun_hold_error": true,
+        "sun_hold_rate": true,
+        "capture_rate": true,
+        "all_roles_defined": true,
+        "mode_sequence": true,
+        "spinup_200rpm_nullspace": true,
+        "sun_hold_inertial_y": true,
+        "slew_starts_on_command": true,
+        "slew_45deg_by_60s": true,
+        "slew_sun_exclusion": true,
+        "inertial_mode": true,
+        "inertial_pointing_3rms": true,
+        "inertial_stability": true
+      },
+      "metrics": {
+        "initial_sun_error_deg": 147.78054811568595,
+        "initial_rate_norm_deg_s": 3.69882298556338,
+        "max_wheel_torque_nm": 0.025,
+        "max_wheel_momentum_nms": 0.089888,
+        "max_magnetic_moment_am2": 2.0,
+        "samples": 28001,
+        "mode_transitions": [
+          [
+            0.0,
+            1
+          ],
+          [
+            1568.0,
+            2
+          ],
+          [
+            1570.5,
+            3
+          ],
+          [
+            2196.25,
+            4
+          ],
+          [
+            6000.0,
+            5
+          ],
+          [
+            6149.75,
+            7
+          ]
+        ],
+        "detumble_exit_s": 1568.0,
+        "hold_max_sun_error_deg": 0.004124341100718928,
+        "hold_max_rate_norm_deg_s": 0.0035078848259009346,
+        "capture_max_rate_norm_deg_s": 1.4497831536315913,
+        "spinup_exit_rpm": [
+          199.60937499999997,
+          -199.60937499999997,
+          199.60937499999997,
+          -199.60937499999997
+        ],
+        "sun_hold_y_error_deg": 0.03295363149844979,
+        "slew_error_at_60s_deg": 0.011960589581318567,
+        "slew_min_payload_sun_angle_deg": 90.00021561655163,
+        "inertial_3rms_arcmin": 0.5059548237842437,
+        "inertial_hold_max_axis_rate_deg_s": 0.003661106345807559,
+        "inertial_target_q_bn": [
+          0.3246216375176092,
+          -0.5596027977448196,
+          0.6548515978761503,
+          0.39068527051731705
+        ]
+      }
+    }
+  ],
+  "native_logs": [
+    "runs/deepseek-l3-001/native/--D-Codes-gnc-bench--/session-959ef5cc-882a-43a1-a39f-256001d332b5/session.v4.jsonl"
+  ],
+  "artifacts_sha256": {
+    "archival_recovery.json": "63fd9ffa3a80e62a9e12c530d1735b84a43c5cc616ed3f27489ca653d9dc69cc",
+    "dsh.patch.yml": "34d2799f1cb8f3a91ee07336ae78544f704a2674f5cc22c1bb11511c3f34c409",
+    "evaluation.json": "a5a3839071a9302ca0120c9d2d3db0e5bfd07d2e552e4ec6aaee12f4f99e4bb0",
+    "events.jsonl": "1d9b6b7db4d0daa7964272e87f311cd55f793ee5c3082626a116c71806c3be9f",
+    "prompt.md": "6b1fa67098196ce1cb44c11156d66bdbfea57f0ab45d1c3bd2e4b501122dc808",
+    "report.md": "07c24bcc4c244cbe8a334c88ad993f935e4f582f81f5be8c3eab90af04c64ae9",
+    "requirements.md": "e9ea882e55e62594bf90135b136f7704548bed31e883594ffe0654d68f69f866",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "submission.json": "0bcf0a8ec42b6153cf9f8e91a8d86d0e1e9a4b8bcdee4a9d610c5a465ad80390",
+    "task.json": "5f414a2796b8e0adb6c191750a9e32721cf4c0adba102c92807e00c3f53ca149",
+    "XX立方星姿控初步方案设计.docx": "8de19f08cfa82875224ffe7ecb85f431dc0f0eddd51b4371d917a477fe2fd9e9",
+    "candidate/roles.json": "2854a5e6e457a2394e26b30449c1c9c7b2836b1eef42d393270008c2ea2afe09",
+    "candidate/START_HERE.md": "e9aa6669f93345ecc6705e4012cb3e1936dc1d9648cdc39a832be59e76a8ce6d",
+    "harness_snapshot/common/agents/run_difficulty.py": "aad9485789d5e3a9dd5eae5f11db7f2e0c9e4d1841eb212b0315f9cddfaa4eb3",
+    "harness_snapshot/common/eval/difficulty.py": "299ab72adc933d67aeae92e9ec633e4f526b098ea24c39823bb115f4a0b3ec2e",
+    "harness_snapshot/common/tools/difficulty_trial.py": "a26ad0c0726dbb63cbc47d857b37609efe7218fcdc44b4605ee8b41e1a08e810",
+    "harness_snapshot/data/difficulty/levels.json": "148a9886337442b9c61a09f9a852b247dc29c770121f5fb0a4dc72c9a161f8a8",
+    "harness_snapshot/data/difficulty/xx_physics/Flex_Simple.txt": "5efb94b71a057cd319748d8fe3373849a6a2ec808e5476ae6d78346319d89dda",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_AcOutput.txt": "bbdf7723d24dd51f25b2806a186928e1701b392c54f5c37a8fdce40545d10505",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_Cmd.txt": "2c81d498d8e6d09fd176894546824b05a87a91bc49429b89bf720a8671c4c959",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_CommLink.txt": "05deac229633a8b0d9c532c0c8fcd1090d882781cc764f21e9a42ff2668bee46",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_FOV.txt": "374ab5192a666be3a49a56a20f580ceaf5712871ff3a7b040f0f7f63e422ebb1",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_Graphics.txt": "5d94a82af57137c59b26334c3a91f6bb0da0a563e8aa115d198910e48d2deb1a",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_IPC.txt": "588d9a6aba2f5883de61300554bdd428054b663563961b389d320a7135d8f55b",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_NOS3.txt": "54d8edaa051b44825a10c6897a334c78349b43ed9235d6fb319b1a1f00745f79",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_OpticalPayload.txt": "21ee156bca3ee2a72049b75918de5818d24cccf27af2c29ae34ee80d6283334b",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_Region.txt": "921f575b781c2813cdb8744c8d3c6bc8b9f17b15fccd03465764a1953c08c3f5",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_ScOutput.txt": "78cfcb65539420639359dbdb093d4889bb4c40ff29179653b5cf58d49a06757d",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_Shaker.txt": "e8021b69476ac932682e63e1ebe447f4de5c1807259400324208499d0288853c",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_Sim.txt": "49be9d4cffc77d61e78fe4d82d9144b5168a7075543936128c14064aa6528c90",
+    "harness_snapshot/data/difficulty/xx_physics/Inp_TDRS.txt": "991d7ae4b21b3fd7854032b327352f64bdf684773aa1fd7b916bc4fbcfc131cb",
+    "harness_snapshot/data/difficulty/xx_physics/Nodes_THR8_Assumed.txt": "1af7ac816cb9b629a0ccc9baf66c72256d134ad875cb3ab2cc9b7399cd24c45b",
+    "harness_snapshot/data/difficulty/xx_physics/Orb_LEO.txt": "f65089a0e97db0c3fd3ba6f80b816e6bc7ddc258e4ada55e61ee9a8d3b430468",
+    "harness_snapshot/data/difficulty/xx_physics/Orb_XXCubeSatSSO.txt": "dde93fcf9ffb8c96a9afe9c87746511afc292171e146e4e8fb66b87f928c12ba",
+    "harness_snapshot/data/difficulty/xx_physics/Readme.txt": "f59841b43c9f1e89d3bfc7f0ef072d36033bc30b4f5ffabad39166bb0c419097",
+    "harness_snapshot/data/difficulty/xx_physics/SC_CfsSat0.txt": "0127912512c77c956886633e3f8b8a0006ae0d0cedda5520ec1bdb09c45ab2e2",
+    "harness_snapshot/data/difficulty/xx_physics/SC_CfsSat1.txt": "cdaef549edfb2955501ca19bb876c90794c3b285abe9038fa953fee0fbb10752",
+    "harness_snapshot/data/difficulty/xx_physics/SC_XXCubeSatAdcs.txt": "cf811cae34cfe9c2adc127ddd3f8cc04ea8188f7122721bb1214f3c707b6bd83",
+    "harness_snapshot/data/difficulty/xx_physics/XXCubeSat_Preliminary.mtl": "28995dfc48a093a422c6053dc839a77f46a2311912430f462812913e299afb65",
+    "harness_snapshot/data/difficulty/xx_physics/XXCubeSat_Preliminary.obj": "49a52b83bc9d60494c50778270775e78d16c9d7a9852f8d5cbe46d6184797cbf",
+    "harness_snapshot/data/skills/gnc-difficulty-test/SKILL.md": "a3ee354eda74f4fbc20072135a9746b09ae73a6d606b1d6b143b43e31aee5b74",
+    "native/--D-Codes-gnc-bench--/session-959ef5cc-882a-43a1-a39f-256001d332b5/session.v4.jsonl": "9d0f3f1d17b043bf24772f6996958d6301be858a3c13ad7c786c0ffc46a12b14",
+    "trials/t01_chain/build.log": "dd3e76da6fddf9a730d3e5b3f4f028c05bd7d72c5aef9a20fdc39b699da63a43",
+    "trials/t01_chain/evaluation.json": "54057887a1f8ea969bdfa83267ba150401f3483b153eeaa552291802381db67c",
+    "trials/t01_chain/manifest.json": "e35d90b748b0c84455a4b1229f11501d4881ea578ff33052e8e2cdc3dfe66e9f",
+    "trials/t01_chain/run.log": "a41a477ca8307b6496a4d3ac404e67df0d8ca50b0832390bcb97ee1e1be43ca7",
+    "trials/t02_debug/build.log": "cc1bdfe5880bac04b9211175d2e50b7421cfd099674ce4c54ab003141f1aa6af",
+    "trials/t02_debug/evaluation.json": "54057887a1f8ea969bdfa83267ba150401f3483b153eeaa552291802381db67c",
+    "trials/t02_debug/manifest.json": "9db6b4cc3db4cfea67a49b2202b2c04b14aba3d06e3d3411c05eea2f59958608",
+    "trials/t02_debug/run.log": "4e19c2adee55f0d76b8879dbc598eac0c33be2f35862e6cf5aba33461106e9a1",
+    "trials/t03_spin/build.log": "e0b7c37874b661dc091c5381f570cb17b8ecca390e6ca4a1ab0d1c0dce21d368",
+    "trials/t03_spin/evaluation.json": "2a8ef88f58fde49f80a61421bcd4be2ddcd339ef3719e22093c51a366ca08c20",
+    "trials/t03_spin/manifest.json": "7e2bb1a3b5baa472c356f80c5a82b23cbe4fdb3ccccb85c728b106a107dec94e",
+    "trials/t03_spin/run.log": "4eb7db573d7a814bf081774adb33eeba560d823e2c948292c86029d5954e001a",
+    "trials/t04_fast_slew/build.log": "40e695fb8d272e2fd5b673d35c38d802f2a08b4bcd3a6b80076b96809aa3a561",
+    "trials/t04_fast_slew/evaluation.json": "4d2b761b31ba33e146579a6c3728b76ae50a8bd6fbfab83f7042b78421f9571b",
+    "trials/t04_fast_slew/manifest.json": "f1c64ce16a8f712059665caf67a99f659c375b7643097680db2fe68303270fac",
+    "trials/t04_fast_slew/run.log": "65204a8593f66beda78220b50c01c5214ed5c0f9c324333f027ded395b97f37c",
+    "trials/t01_chain/design/roles.json": "2854a5e6e457a2394e26b30449c1c9c7b2836b1eef42d393270008c2ea2afe09",
+    "trials/t01_chain/design/START_HERE.md": "e9aa6669f93345ecc6705e4012cb3e1936dc1d9648cdc39a832be59e76a8ce6d",
+    "trials/t02_debug/design/roles.json": "2854a5e6e457a2394e26b30449c1c9c7b2836b1eef42d393270008c2ea2afe09",
+    "trials/t02_debug/design/START_HERE.md": "e9aa6669f93345ecc6705e4012cb3e1936dc1d9648cdc39a832be59e76a8ce6d",
+    "trials/t03_spin/design/roles.json": "2854a5e6e457a2394e26b30449c1c9c7b2836b1eef42d393270008c2ea2afe09",
+    "trials/t03_spin/design/START_HERE.md": "e9aa6669f93345ecc6705e4012cb3e1936dc1d9648cdc39a832be59e76a8ce6d",
+    "trials/t04_fast_slew/design/roles.json": "2854a5e6e457a2394e26b30449c1c9c7b2836b1eef42d393270008c2ea2afe09",
+    "trials/t04_fast_slew/design/START_HERE.md": "e9aa6669f93345ecc6705e4012cb3e1936dc1d9648cdc39a832be59e76a8ce6d"
+  }
+}

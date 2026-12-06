@@ -1,0 +1,135 @@
+[
+  {
+    "run": "L4",
+    "step": 151,
+    "call_seq": 917,
+    "result_seq": 918,
+    "source": "data/DSH数据_GNC运行/deepseek-l4-001/native/--D-Codes-gnc-bench--/session-4e940344-2482-43c5-9834-52ee7df9100c/session.v4.jsonl",
+    "status": "FAIL",
+    "failed_gates": [
+      "capture_rate",
+      "inertial_stability"
+    ],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.025,
+      "max_wheel_momentum_nms": 0.079489,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1439.75,
+          2
+        ],
+        [
+          1442.0,
+          3
+        ],
+        [
+          1578.75,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ],
+        [
+          6039.5,
+          6
+        ]
+      ],
+      "detumble_exit_s": 1439.75,
+      "hold_max_sun_error_deg": 0.06573493481116849,
+      "hold_max_rate_norm_deg_s": 0.00616260670354448,
+      "capture_max_rate_norm_deg_s": 1.5725880539414585,
+      "spinup_exit_rpm": [
+        201.13866860084232,
+        -201.13866860084232,
+        201.13866860084232,
+        -201.13866860084232
+      ],
+      "sun_hold_y_error_deg": 0.08351520789752215,
+      "slew_error_at_60s_deg": 0.0024298541967904155,
+      "slew_min_payload_sun_angle_deg": 90.04702435964295,
+      "inertial_3rms_arcmin": 0.5256685399205381,
+      "inertial_hold_max_axis_rate_deg_s": 0.03983981241393066,
+      "inertial_target_q_bn": [
+        -0.9034012683504535,
+        -0.2663311040647918,
+        0.30416216764067844,
+        -0.14289607240506938
+      ]
+    },
+    "command": "cd D:\\Codes\\gnc-bench; python -c \"import sys,json;sys.path.insert(0,'common/eval');from difficulty import evaluate;r=evaluate(r'runs/deepseek-l4-001/dev/case','L4',json.load(open(r'runs/deepseek-l4-001/candidate/roles.json')));r.pop('curves',None);print(json.dumps(r,indent=1))\""
+  },
+  {
+    "run": "L4",
+    "step": 163,
+    "call_seq": 989,
+    "result_seq": 990,
+    "source": "data/DSH数据_GNC运行/deepseek-l4-001/native/--D-Codes-gnc-bench--/session-4e940344-2482-43c5-9834-52ee7df9100c/session.v4.jsonl",
+    "status": "PASS",
+    "failed_gates": [],
+    "metrics": {
+      "initial_sun_error_deg": 147.78054811568595,
+      "initial_rate_norm_deg_s": 3.69882298556338,
+      "max_wheel_torque_nm": 0.023847423191493897,
+      "max_wheel_momentum_nms": 0.066809,
+      "max_magnetic_moment_am2": 2.0,
+      "samples": 28001,
+      "mode_transitions": [
+        [
+          0.0,
+          1
+        ],
+        [
+          2773.5,
+          2
+        ],
+        [
+          2775.75,
+          3
+        ],
+        [
+          2870.25,
+          4
+        ],
+        [
+          6000.0,
+          5
+        ],
+        [
+          6039.5,
+          6
+        ]
+      ],
+      "detumble_exit_s": 2773.5,
+      "hold_max_sun_error_deg": 0.17366917135231721,
+      "hold_max_rate_norm_deg_s": 0.006145563275596071,
+      "capture_max_rate_norm_deg_s": 0.9420872508969296,
+      "spinup_exit_rpm": [
+        201.13866860084232,
+        -201.13866860084232,
+        201.13866860084232,
+        -201.13866860084232
+      ],
+      "sun_hold_y_error_deg": 0.14055609323849078,
+      "slew_error_at_60s_deg": 0.002886170161950431,
+      "slew_min_payload_sun_angle_deg": 90.15972233742495,
+      "inertial_3rms_arcmin": 0.543387353945678,
+      "inertial_hold_max_axis_rate_deg_s": 0.004855023767187471,
+      "inertial_target_q_bn": [
+        -0.9035473087913704,
+        -0.2671478464841858,
+        0.3031216987095892,
+        -0.14265870030599856
+      ]
+    },
+    "command": "cd D:\\Codes\\gnc-bench; python -c \"import sys,json;sys.path.insert(0,'common/eval');from difficulty import evaluate;r=evaluate(r'runs/deepseek-l4-001/dev/case2','L4',json.load(open(r'runs/deepseek-l4-001/candidate/roles.json')));r.pop('curves',None);print(json.dumps({'status':r['status'],'gates':{k:v for k,v in r['gates'].items() if not v},'metrics':r['metrics']},indent=1))\""
+  }
+]

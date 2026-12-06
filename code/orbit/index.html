@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBIT · Agent 过程与证据</title>
+<link rel="stylesheet" href="styles.css?v=20261206-1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◉</span>
+    <div><h1>ORBIT <span>Agent 过程与证据</span></h1><p>从执行轨迹追踪问题引入、修复与高层规则复用</p></div>
+  </div>
+  <nav id="runs" aria-label="选择运行"></nav>
+  <div class="top-actions">
+    <button id="llm-config-btn" class="llm-status-btn" title="配置 OpenAI 兼容大模型 Base URL 与 API Key"><i class="dot" id="llm-dot"></i><span id="llm-status-text">模型接口</span></button>
+    <button id="reset">重置</button>
+    <button id="help-toggle" aria-expanded="false">图例</button>
+  </div>
+</header>
+
+<div id="error" role="alert" hidden></div>
+<div id="loading" role="status">正在载入本地真实证据…</div>
+<div id="help" hidden>
+  <b>从时间到证据与规则</b>　刷选时间或点击分布流筛选步骤；点击行星、卫星、评测或验收矩阵红格查看证据与溯源。
+  <b>观测视角</b>（默认）严格按反馈到达时刻偏移；<b>回溯视角</b>叠加基于真实 diff 反向匹配的候选引入步（琥珀环）、潜在偏离虚线带与修复溯源弧线，并区分「Agent 引入」与「初始模板遗留」。
+  <b>鱼眼查看</b>在面板内以约 2× 局部展开当前焦点邻域。大模型接口配置后可实时生成带引用的三段式总结、高层规则与相似任务预检，所有模型结果均标草稿待人工审核。
+</div>
+
+<main id="dashboard" hidden>
+  <!-- 左上：时间图 -->
+  <section class="panel timeline-panel">
+    <div class="panel-heading"><div><h2>时间图</h2></div><button id="reset-time">全程</button></div>
+    <p class="caption">时间、行为与反馈 · 底部刷选范围</p>
+    <div id="timeline"></div>
+    <div id="brush"></div>
+    <div id="time-label" class="caption"></div>
+    <div id="jobs" class="small-list"></div>
+    <div class="active-filter" hidden><span id="scope"></span><button id="clear-filter" hidden>清除筛选 ×</button></div>
+  </section>
+
+  <!-- 左下：问题分析（原桑吉图区域三页签） -->
+  <section class="panel flow-panel">
+    <div class="panel-heading">
+      <div><h2>问题分析</h2></div>
+      <span class="muted panel-subtag">原桑吉图区域</span>
+    </div>
+    <div class="analysis-tabs seg" id="analysis-tabs" role="tablist" aria-label="问题分析页签">
+      <button role="tab" data-tab="distribution">事件分布</button>
+      <button role="tab" data-tab="summary" class="on">信息总结</button>
+      <button role="tab" data-tab="prompt">提示草稿</button>
+    </div>
+
+    <div id="tab-distribution" class="panel-scroll" hidden>
+      <div class="dist-toolbar">
+        <div class="seg seg-sm" id="flow-modes">
+          <button data-mode="errors" class="on">行动→问题</button>
+          <button data-mode="evals">评测失败</button>
+          <button data-mode="tokens">Token</button>
+        </div>
+        <span id="flow-count-pill" class="pill">0 次失败调用</span>
+      </div>
+      <div class="controls" id="token-control" hidden>
+        <label>Token 分项
+          <select id="token-key">
+            <option value="outputTokens">输出</option>
+            <option value="inputTokens">非缓存输入</option>
+            <option value="cacheReadTokens">缓存输入</option>
+            <option value="all">全部</option>
+          </select>
+        </label>
+      </div>
+      <p id="flow-unit" class="caption tight-caption"></p>
+      <div id="flow" class="flow-scroll"></div>
+      <div class="dist-foot">
+        <p class="muted">流宽只表示失败调用次数。这里呈现分布，不说明谁造成了评测失败；恢复未确认的事件不连到“已恢复”。</p>
+        <button id="goto-summary-btn" class="full-btn">转到信息总结，查看事实与溯源</button>
+      </div>
+    </div>
+
+    <div id="tab-summary" class="panel-scroll">
+      <div id="summary-view"></div>
+    </div>
+
+    <div id="tab-prompt" class="panel-scroll" hidden>
+      <div class="subtabs seg seg-sm" id="prompt-subtabs">
+        <button data-subtab="draft" class="on">当前草稿</button>
+        <button data-subtab="library">规则库与相似任务 <span id="rule-count-badge">0</span></button>
+      </div>
+      <div id="prompt-draft-view"></div>
+      <div id="prompt-library-view" hidden></div>
+    </div>
+  </section>
+
+  <!-- 中间：卫星轨迹图 + 鱼眼局部展开 -->
+  <section class="panel orbit-panel">
+    <div class="panel-heading">
+      <div><h2>卫星轨迹图</h2></div>
+      <div class="orbit-controls">
+        <div class="seg seg-sm" id="orbit-view-modes" role="group" aria-label="轨道视角">
+          <button data-orbit-view="observed" class="on" title="严格按收到评测反馈的时刻偏移，无未来泄露">观测视角</button>
+          <button data-orbit-view="retroactive" title="叠加基于真实 diff 反向匹配的候选引入步与溯源弧线">回溯视角</button>
+        </div>
+        <button id="fisheye-toggle" aria-pressed="false">鱼眼查看</button>
+        <button id="fisheye-reset">复位</button>
+      </div>
+    </div>
+    <div class="orbit-subbar">
+      <div id="eval-strip" aria-label="评测序列"></div>
+      <span id="orbit-focus-pill" class="pill focus-pill">焦点：未选择</span>
+    </div>
+    <p id="orbit-caption" class="caption tight-caption">轨道主体保留观测编码；切换回溯视角可追溯候选引入步与修复链路。</p>
+    <div id="gate-trace-banner" class="gate-trace-banner" hidden></div>
+    <div id="deviations" aria-label="偏离与溯源定位"></div>
+    <div id="orbit"></div>
+    <div id="fisheye-dock" class="fisheye-dock" hidden>
+      <div class="fisheye-box">
+        <div class="fisheye-head"><span id="fisheye-title">鱼眼局部</span><span class="muted">约 2×</span></div>
+        <div id="fisheye-svg"></div>
+        <p id="fisheye-note" class="muted fisheye-note">局部查看，连线不自动代表因果或已确认修复</p>
+      </div>
+      <div id="focus-card" class="focus-card"></div>
+    </div>
+    <div class="orbit-key">
+      <span><i style="--color:#8291ac"></i>未验证</span>
+      <span><i style="--color:#EA8B92"></i>观测到失败</span>
+      <span><i style="--color:#78C4A9"></i>观测到通过</span>
+      <span><i style="--color:#D9B774"></i>逐项未观测 / 候选引入</span>
+      <span>○ 步骤/阶段</span>
+      <span>◆ 评测</span>
+      <span>虚线：基准/溯源</span>
+    </div>
+    <div id="legend"></div>
+  </section>
+
+  <!-- 右上：证据图 -->
+  <section class="panel evidence-panel">
+    <div class="panel-heading"><div><h2>证据图</h2></div><button id="save-selection">＋ 保留</button></div>
+    <div id="evidence" class="panel-scroll" aria-live="polite"></div>
+  </section>
+
+  <!-- 右下：状态图 -->
+  <section class="panel bookmarks-panel">
+    <div class="panel-heading"><div><h2>状态图</h2></div><span id="saved-count" class="badge">所选时刻</span></div>
+    <div class="state-tabs seg">
+      <button id="show-status" class="on">当前状态</button>
+      <button id="show-saved">保留状态 <span id="saved-tab-count">0</span></button>
+    </div>
+    <div class="panel-scroll">
+      <div id="status-view"></div>
+      <div id="saved-view" hidden>
+        <div id="bookmarks"></div>
+        <div id="compare-controls"></div>
+        <div id="comparison"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  方案边界：保留原五区与轨道；全量数据来自本地真实原生日志（零 Mock）；回溯连线区分确定性 diff 匹配与模型草稿，跨任务提示需人工审核。
+</footer>
+
+<!-- 大模型接口配置弹窗 -->
+<div id="llm-modal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="llm-modal-title">
+    <div class="modal-head">
+      <h2 id="llm-modal-title">大模型接口配置（OpenAI 兼容）</h2>
+      <button id="llm-modal-close" aria-label="关闭">×</button>
+    </div>
+    <p class="meta">仅在点击「调用大模型」时发送当前真实证据包。配置保存在本地 <code>code/orbit/llm_config.json</code>（已 gitignore），也可使用环境变量 <code>ORBIT_LLM_BASE_URL</code> / <code>ORBIT_LLM_API_KEY</code> / <code>ORBIT_LLM_MODEL</code>。</p>
+    <div id="llm-server-warn" class="chain warn-box" hidden>当前为纯静态服务模式，无法转发外部请求。请使用 <code>python3 code/orbit/server.py</code> 启动服务后再保存或调用大模型。</div>
+    <label class="field"><span>Base URL</span><input id="cfg-base-url" type="text" placeholder="https://api.deepseek.com/v1"></label>
+    <label class="field"><span>API Key</span><input id="cfg-api-key" type="password" placeholder="sk-...（留空保持已保存的 Key）"></label>
+    <label class="field"><span>Model</span><input id="cfg-model" type="text" placeholder="deepseek-chat / gpt-4o-mini / qwen2.5"></label>
+    <div id="llm-test-result" class="meta"></div>
+    <div class="modal-actions">
+      <button id="llm-test-btn">测试连接</button>
+      <button id="llm-save-btn" class="primary-btn">保存配置</button>
+    </div>
+    <div class="chain" style="margin-top:12px">
+      <b>保存后如何调用大模型？</b>
+      <p>1. <b>单点总结</b>：选中任意步骤/操作偏离/评测 → 左下「信息总结」→ 点 <code>调用大模型整理</code>。</p>
+      <p>2. <b>提炼高层规则</b>：左下「提示草稿」→ 点 <code>调用大模型提炼高层规则</code>（基于当前运行的真实修复 Diff）。</p>
+      <p>3. <b>相似任务预检</b>：左下「提示草稿 → 规则库与相似任务」→ 输入新任务描述 → 点 <code>调用大模型执行前预检</code>。</p>
+    </div>
+  </div>
+</div>
+
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="../../explorer/vendor/d3.v7.min.js"></script>
+<script src="data.js"></script>
+<script src="annotations.js"></script>
+<script src="model.js?v=20261206-1"></script>
+<script src="app.js?v=20261206-2"></script>
+</body>
+</html>

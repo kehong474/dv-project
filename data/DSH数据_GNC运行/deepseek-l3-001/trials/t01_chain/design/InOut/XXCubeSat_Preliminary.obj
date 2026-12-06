@@ -1,0 +1,24 @@
+# Preliminary 0.650 x 0.730 x 0.470 m spacecraft envelope, body X/Y/Z.
+mtllib XXCubeSat_Preliminary.mtl
+o XXCubeSatEnvelope
+v -0.325 -0.365 -0.235
+v  0.325 -0.365 -0.235
+v  0.325  0.365 -0.235
+v -0.325  0.365 -0.235
+v -0.325 -0.365  0.235
+v  0.325 -0.365  0.235
+v  0.325  0.365  0.235
+v -0.325  0.365  0.235
+usemtl XX_BUS
+f 1 4 3
+f 1 3 2
+f 5 6 7
+f 5 7 8
+f 1 2 6
+f 1 6 5
+f 2 3 7
+f 2 7 6
+f 3 4 8
+f 3 8 7
+f 4 1 5
+f 4 5 8

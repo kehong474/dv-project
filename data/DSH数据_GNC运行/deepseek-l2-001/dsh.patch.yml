@@ -1,0 +1,13 @@
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+- id: skill-filesystem
+  config:
+    includeDefaultRoots: false
+    customSkillDirs: ['D:/Codes/gnc-bench/data/skills']
+    watch: false
+- id: session-persistence-jsonl
+  config:
+    root: 'D:/Codes/gnc-bench/runs/deepseek-l2-001/native'
+    compression: none

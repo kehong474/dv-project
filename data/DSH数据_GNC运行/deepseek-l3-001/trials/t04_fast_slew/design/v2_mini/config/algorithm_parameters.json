@@ -1,0 +1,498 @@
+{
+  "schema_version": "ac_algorithm_parameters/1.1",
+  "parameter_instances": [
+    {
+      "instance_id": "mode1.determination.orbit_entry",
+      "mode_ids": [
+        1
+      ],
+      "stage": "determination",
+      "algorithm_id": "AD_DoubleVectorDetermine",
+      "role": "orbit_entry",
+      "profile_id": 1,
+      "values": [
+        {
+          "target": "params.target_sun_axis_b_unit",
+          "type": "vector3",
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "unit": "1",
+          "tunable": false
+        },
+        {
+          "target": "params.double_vector.minimum_vector_norm",
+          "type": "double",
+          "value": 1e-07,
+          "unit": "T or 1",
+          "minimum": 1e-07,
+          "maximum": 1.0,
+          "tunable": false
+        },
+        {
+          "target": "params.double_vector.minimum_sine_squared",
+          "type": "double",
+          "value": 1e-06,
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 0.999999,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "modes2_3.determination.normal",
+      "mode_ids": [
+        2,
+        3
+      ],
+      "stage": "determination",
+      "algorithm_id": "AD_DualStarTrackerDetermine",
+      "role": "normal",
+      "profile_id": 2,
+      "values": [
+        {
+          "target": "params.target_sun_axis_b_unit",
+          "type": "vector3",
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "unit": "1",
+          "tunable": false
+        },
+        {
+          "target": "params.dual_star.maximum_disagreement_rad",
+          "type": "double",
+          "value": 0.25,
+          "unit": "rad",
+          "minimum": 0.0,
+          "maximum": 3.141592653589793,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode1.control.magnetic_speed_damping",
+      "mode_ids": [
+        1
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Mag_SpeedDamp",
+      "role": "magnetic_speed_damping",
+      "profile_id": 1,
+      "values": [
+        {
+          "target": "calc_params.magnetic_speed_damping.p0_a_m2",
+          "type": "double",
+          "value": 2.0,
+          "unit": "A*m^2",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode2.control.wheel_speed_spinup",
+      "mode_ids": [
+        2
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_Speed",
+      "role": "wheel_speed_spinup",
+      "profile_id": 4,
+      "values": [
+        {
+          "target": "calc_params.wheel_speed.kp_nm_per_rpm",
+          "type": "double",
+          "value": 0.0001,
+          "unit": "N m/rpm",
+          "minimum": 0.0,
+          "maximum": 0.01,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.wheel_speed.ki_nm_per_rpm_s",
+          "type": "double",
+          "value": 0.0,
+          "unit": "N m/(rpm s)",
+          "minimum": 0.0,
+          "maximum": 0.001,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.wheel_speed.project_to_nullspace",
+          "type": "bool",
+          "value": true,
+          "unit": "1",
+          "tunable": false
+        }
+      ]
+    },
+    {
+      "instance_id": "mode3.guidance.vector_frame",
+      "mode_ids": [
+        3
+      ],
+      "stage": "guidance",
+      "algorithm_id": "VectorFrameGuidance",
+      "role": "vector_frame",
+      "profile_id": 1,
+      "values": [
+        {
+          "target": "params.vector_frame.primary_axis_b",
+          "type": "vector3",
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "unit": "1",
+          "tunable": false
+        },
+        {
+          "target": "params.vector_frame.secondary_axis_b",
+          "type": "vector3",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "unit": "1",
+          "tunable": false
+        },
+        {
+          "target": "params.vector_frame.projection_enter_threshold",
+          "type": "double",
+          "value": 0.01,
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        },
+        {
+          "target": "params.vector_frame.projection_exit_threshold",
+          "type": "double",
+          "value": 0.02,
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        },
+        {
+          "target": "params.vector_frame.maximum_reference_rate_rad_s",
+          "type": "double",
+          "value": 0.0045,
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        },
+        {
+          "target": "params.vector_frame.maximum_reference_acceleration_rad_s2",
+          "type": "double",
+          "value": 0.0025,
+          "unit": "rad/s^2",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode4.guidance.vector_frame",
+      "mode_ids": [
+        4
+      ],
+      "stage": "guidance",
+      "algorithm_id": "VectorFrameGuidance",
+      "role": "vector_frame",
+      "profile_id": 1,
+      "values": [
+        {
+          "target": "params.vector_frame.primary_axis_b",
+          "type": "vector3",
+          "value": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "unit": "1",
+          "tunable": false
+        },
+        {
+          "target": "params.vector_frame.secondary_axis_b",
+          "type": "vector3",
+          "value": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "unit": "1",
+          "tunable": false
+        },
+        {
+          "target": "params.vector_frame.projection_enter_threshold",
+          "type": "double",
+          "value": 0.01,
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        },
+        {
+          "target": "params.vector_frame.projection_exit_threshold",
+          "type": "double",
+          "value": 0.02,
+          "unit": "1",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        },
+        {
+          "target": "params.vector_frame.maximum_reference_rate_rad_s",
+          "type": "double",
+          "value": 0.0045,
+          "unit": "rad/s",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        },
+        {
+          "target": "params.vector_frame.maximum_reference_acceleration_rad_s2",
+          "type": "double",
+          "value": 0.0025,
+          "unit": "rad/s^2",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode5.guidance.attitude_maneuver",
+      "mode_ids": [
+        5
+      ],
+      "stage": "guidance",
+      "algorithm_id": "Attitude_Guidance",
+      "role": "attitude_maneuver",
+      "profile_id": 2,
+      "values": [
+        {
+          "target": "params.attitude_maneuver.accel_time_s",
+          "type": "double",
+          "value": 10.0,
+          "unit": "s",
+          "minimum": 0.25,
+          "maximum": 120.0,
+          "tunable": true
+        },
+        {
+          "target": "params.attitude_maneuver.coast_time_s",
+          "type": "double",
+          "value": 15.0,
+          "unit": "s",
+          "minimum": 0.0,
+          "maximum": 120.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode3.control.wheel_pd.capture",
+      "mode_ids": [
+        3
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_PD",
+      "role": "attitude_tracking",
+      "profile_id": 2,
+      "values": [
+        {
+          "target": "calc_params.wheel_attitude.kp_nm",
+          "type": "vector3",
+          "value": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "unit": "N m per body axis",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.wheel_attitude.kd_nms",
+          "type": "vector3",
+          "value": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "unit": "N m s per body axis",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode4.control.wheel_pd.hold",
+      "mode_ids": [
+        4
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_PD",
+      "role": "attitude_tracking",
+      "profile_id": 2,
+      "values": [
+        {
+          "target": "calc_params.wheel_attitude.kp_nm",
+          "type": "vector3",
+          "value": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "unit": "N m per body axis",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.wheel_attitude.kd_nms",
+          "type": "vector3",
+          "value": [
+            1.8,
+            1.8,
+            1.8
+          ],
+          "unit": "N m s per body axis",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode5.control.wheel_pd.slew",
+      "mode_ids": [
+        5
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_PD",
+      "role": "attitude_tracking",
+      "profile_id": 2,
+      "values": [
+        {
+          "target": "calc_params.wheel_attitude.kp_nm",
+          "type": "vector3",
+          "value": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "unit": "N m per body axis",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.wheel_attitude.kd_nms",
+          "type": "vector3",
+          "value": [
+            2.5,
+            2.5,
+            2.5
+          ],
+          "unit": "N m s per body axis",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode7.control.wheel_pd.inertial",
+      "mode_ids": [
+        7
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Wheel_PD",
+      "role": "attitude_tracking",
+      "profile_id": 2,
+      "values": [
+        {
+          "target": "calc_params.wheel_attitude.kp_nm",
+          "type": "vector3",
+          "value": [
+            0.8,
+            0.8,
+            0.8
+          ],
+          "unit": "N m per body axis",
+          "minimum": 0.0,
+          "maximum": 10.0,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.wheel_attitude.kd_nms",
+          "type": "vector3",
+          "value": [
+            2.5,
+            2.5,
+            2.5
+          ],
+          "unit": "N m s per body axis",
+          "minimum": 0.0,
+          "maximum": 30.0,
+          "tunable": true
+        }
+      ]
+    },
+    {
+      "instance_id": "mode6.control.magnetic_safe",
+      "mode_ids": [
+        6
+      ],
+      "stage": "control",
+      "algorithm_id": "AC_Mag_Safe",
+      "role": "magnetic_safe",
+      "profile_id": 3,
+      "values": [
+        {
+          "target": "calc_params.magnetic_safe.dipole_limit_a_m2",
+          "type": "double",
+          "value": 2.0,
+          "unit": "A*m^2",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.magnetic_safe.feedback_gain_damping",
+          "type": "double",
+          "value": 2000000.0,
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "maximum": 100000000.0,
+          "tunable": true
+        },
+        {
+          "target": "calc_params.magnetic_safe.reference_rate_gain_damping",
+          "type": "double",
+          "value": 200000.0,
+          "unit": "law-defined",
+          "minimum": 0.0,
+          "maximum": 100000000.0,
+          "tunable": true
+        }
+      ]
+    }
+  ]
+}

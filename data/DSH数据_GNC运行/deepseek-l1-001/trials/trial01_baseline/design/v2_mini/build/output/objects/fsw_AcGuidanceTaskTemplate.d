@@ -1,0 +1,68 @@
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/build/output/objects/fsw_AcGuidanceTaskTemplate.o: \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/src/AcGuidanceTaskTemplate.c \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcGuidanceTaskTemplate.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcFswTypes.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcTaskPolicy.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcGuidanceRuntime.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/guidance/vector_frame_guidance.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/gnc_types.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcTaskTelemetry.generated.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcConditionGates.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcMomentumUnloadManager.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/fsw/gnc_fsw_types.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/actuator/thruster_allocation/thruster_allocator.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/actuator/wheel/reaction_wheel_allocator.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/control/magnetic/magnetic_control_base.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/guidance/attitude_guidance.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/guidance/target_track_guidance.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_ctrl_mode_calc.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/magnetic/ac_mag_safe.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/magnetic/ac_mag_speeddamp.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/thruster/ac_thruster_phaseplane6.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/thruster/thruster_rate_damping.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/wheel/ac_wheel_pd.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/wheel/ac_wheel_speed.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/wheel/wheel_types.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_ctrl_mode_slct.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/fsw/gnc_fsw_types.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_work_mode_proc.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_ctrl_mode_slct.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_work_mode_proc.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_doublevectordetermine.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_dualstartrackerdetermine.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_gyro_jifen_qbinew.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_onlybystr.h \
+ /mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_strgyromekf.h
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcGuidanceTaskTemplate.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcFswTypes.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcTaskPolicy.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcGuidanceRuntime.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/guidance/vector_frame_guidance.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/gnc_types.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcTaskTelemetry.generated.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcConditionGates.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/AcMomentumUnloadManager.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/fsw/gnc_fsw_types.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/actuator/thruster_allocation/thruster_allocator.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/actuator/wheel/reaction_wheel_allocator.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/control/magnetic/magnetic_control_base.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/guidance/attitude_guidance.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/guidance/target_track_guidance.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_ctrl_mode_calc.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/magnetic/ac_mag_safe.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/magnetic/ac_mag_speeddamp.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/thruster/ac_thruster_phaseplane6.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/thruster/thruster_rate_damping.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/wheel/ac_wheel_pd.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/wheel/ac_wheel_speed.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/control/wheel/wheel_types.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_ctrl_mode_slct.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/fsw/gnc_fsw_types.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_work_mode_proc.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_ctrl_mode_slct.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/include/gnc/mode/pose_work_mode_proc.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_doublevectordetermine.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_dualstartrackerdetermine.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_gyro_jifen_qbinew.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_onlybystr.h:
+/mnt/d/Codes/gnc-bench/runs/deepseek-l1-001/trials/trial01_baseline/design/v2_mini/TaskAlgorithms/include/gnc/sensing_and_estimation/ad_strgyromekf.h:
